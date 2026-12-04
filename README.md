@@ -56,10 +56,10 @@ src/
                             the hero illustration and the signature
   data/
     resume.ts               All of the site's content
+    signature.ts            The handwritten signature, as pen strokes
   hooks/                    Scroll spy, reveal on scroll, reduced motion,
                             the clock, toasts and timeouts
-  lib/                      Plain functions: date spans, skill matching
-                            and the signature generator
+  lib/                      Plain functions: date spans and skill matching
   types/
     resume.ts               The shape of the content
 ```
@@ -75,6 +75,9 @@ Edit that file to change the text, roles, projects, skills or links.
 - **Resume PDF:** replace `public/Ravi_Gaud_Resume.pdf`, keeping the file name.
 - **Photo:** the sidebar shows a drawn portrait. To use a photo, add it to
   `public/` and set `avatarSrc: "/your-photo.jpg"` in `resume.ts`.
+- **Signature:** the strokes in `src/data/signature.ts` were traced from a scan
+  of the handwritten signature. Each one is an SVG path with a pen width and
+  the time it takes to write. Remove `signature` from `resume.ts` to hide it.
 - **Key skills:** each chip under About highlights the roles whose `skills`
   list contains the same label, so keep the two spellings identical.
 - **Colours:** the accent, paper and ink colours are the custom properties at
