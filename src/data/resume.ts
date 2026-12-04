@@ -223,7 +223,6 @@ export const resume: SidebarPortfolioTemplateProps = {
   contactTitle: "Let's build something good",
   contactText:
     "Have a product to build, a team that needs a lead, or an AI feature to ship? My inbox is open.",
-  available: false,
   timeZone: "Asia/Kolkata",
   city: "Surat",
 }

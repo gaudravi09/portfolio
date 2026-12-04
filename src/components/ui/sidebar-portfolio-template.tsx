@@ -9,9 +9,9 @@
 // It is meant to be used, not just looked at. The nav follows the scroll and
 // glides between sections. Click a key skill and the timeline lights up the
 // roles that used it. Click the hero and it tells you what just shipped. The
-// mail button copies your address, Download CV writes a CV from the same data
-// when you have no PDF, Contact Me opens a small compose sheet, and the moon
-// flips the page dark. Everything is drawn here: no fonts, images or packages.
+// mail button copies your address, Contact Me opens a small compose sheet,
+// and the moon flips the page dark. Everything is drawn here: no fonts, images
+// or packages.
 // Its styles live beside it in sidebar-portfolio-template.css.
 import * as React from "react"
 import Image from "next/image"
@@ -50,189 +50,32 @@ export type SptSchool = {
   logo?: SptLogo
 }
 export type SptSkillGroup = { name: string; items: string[] }
-export type SptLabels = {
-  about: string
-  experience: string
-  education: string
-  skills: string
-  contact: string
-  contactMe: string
-  keySkills: string
-  viewExperience: string
-  downloadCv: string
-}
-
 export interface SidebarPortfolioTemplateProps {
-  name?: string
-  role?: string
-  bio?: string
-  /** A photo in /public, e.g. "/me.jpg". Without one, an illustrated portrait is drawn (see `avatar`). */
+  name: string
+  role: string
+  bio: string
+  /** A photo in /public, e.g. "/me.jpg". Without one, an illustrated portrait is drawn. */
   avatarSrc?: string
-  /** Colours of the drawn portrait. */
-  avatar?: { skin?: string; hair?: string; shirt?: string; backdrop?: string }
-  /** Show the signature under the bio. It is generated from `name`. */
-  signature?: boolean
-  details?: SptDetail[]
-  socials?: SptSocial[]
-  email?: string
-  /** A real CV to download. Without one, Download CV writes a .txt from the page's data. */
-  cvUrl?: string
-  headline?: string
-  tagline?: string
+  details: SptDetail[]
+  socials: SptSocial[]
+  email: string
+  /** The CV behind Download CV, e.g. a PDF in /public. */
+  cvUrl: string
+  headline: string
+  tagline: string
   /** What floats up when the hero drawing is clicked. */
-  heroQuips?: string[]
-  about?: string | string[]
-  keySkills?: string[]
-  experience?: SptCompany[]
-  education?: SptSchool[]
-  skills?: SptSkillGroup[]
-  contactTitle?: string
-  contactText?: string
-  /** Shows the green "available" pulse in Contact. */
-  available?: boolean
-  /** IANA zone for the local-time line in Contact, e.g. "Europe/Berlin". */
-  timeZone?: string
-  city?: string
-  labels?: Partial<SptLabels>
-  accent?: string
-  paper?: string
-  ink?: string
-  darkPaper?: string
-  darkInk?: string
-  themeToggle?: boolean
-  /** Root height. The page scrolls inside it. Always a definite length. */
-  height?: string
-  className?: string
+  heroQuips: string[]
+  about: string[]
+  keySkills: string[]
+  experience: SptCompany[]
+  education: SptSchool[]
+  skills: SptSkillGroup[]
+  contactTitle: string
+  contactText: string
+  /** IANA zone for the local-time line in Contact, e.g. "Asia/Kolkata". */
+  timeZone: string
+  city: string
 }
-
-/* ---------- defaults ---------- */
-
-const DEFAULT_LABELS: SptLabels = {
-  about: "About",
-  experience: "Experience",
-  education: "Education",
-  skills: "Skills",
-  contact: "Contact",
-  contactMe: "Contact Me",
-  keySkills: "Key skills:",
-  viewExperience: "View Experience",
-  downloadCv: "Download CV",
-}
-
-const DEFAULT_DETAILS: SptDetail[] = [
-  { icon: "pin", label: "Houston, Texas" },
-  { icon: "briefcase", label: "5+ years experience" },
-  { icon: "globe", label: "Open to remote work" },
-]
-
-const DEFAULT_SOCIALS: SptSocial[] = [
-  { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-  { label: "X", href: "https://x.com", icon: "x" },
-  { label: "Dribbble", href: "https://dribbble.com", icon: "dribbble" },
-]
-
-const DEFAULT_ABOUT = [
-  "I'm a full stack developer with experience building web applications focused on performance, scalability, and usability. I specialize in creating responsive frontend interfaces, developing reliable backend systems, and working across the full product development process using modern technologies and clean development practices.",
-]
-
-const DEFAULT_KEY_SKILLS = [
-  "React & Next.js",
-  "Node.js & APIs",
-  "Responsive interfaces",
-  "Backend architecture",
-  "TypeScript",
-  "Database management",
-  "Performance optimization",
-]
-
-const DEFAULT_EXPERIENCE: SptCompany[] = [
-  {
-    company: "Northstack",
-    logo: { color: "#3450f0", glyph: "orbit" },
-    roles: [
-      {
-        title: "Senior Full Stack Developer",
-        type: "Full-Time",
-        start: "Jan 2025",
-        end: "Present",
-        summary: "Leading full-stack development for scalable web applications and reliable digital products across teams.",
-        highlights: [
-          "Improved platform performance and stability",
-          "Built frontend and backend product features",
-          "Collaborated with product and engineering teams",
-        ],
-        skills: ["React & Next.js", "Node.js & APIs", "Backend architecture", "TypeScript", "Performance optimization"],
-      },
-      {
-        title: "Full Stack Developer",
-        type: "Full-Time",
-        start: "Jan 2023",
-        end: "Dec 2024",
-        summary: "Worked on responsive web applications, API integrations, and backend systems using modern frameworks.",
-        skills: ["React & Next.js", "Node.js & APIs", "Database management", "TypeScript"],
-      },
-    ],
-  },
-  {
-    company: "Pixelbase",
-    logo: { color: "#ef4a26", glyph: "flower" },
-    roles: [
-      {
-        title: "Frontend Developer",
-        type: "Full-Time",
-        start: "Apr 2021",
-        end: "Dec 2022",
-        summary:
-          "Developed responsive user interfaces and interactive web experiences for client and internal digital products, focusing on usability, accessibility, and performance.",
-        skills: ["React & Next.js", "Responsive interfaces", "Performance optimization"],
-      },
-    ],
-  },
-  {
-    company: "CloudCore",
-    logo: { color: "#7b2fe0", glyph: "hash" },
-    roles: [
-      {
-        title: "Junior Web Developer",
-        type: "Part-Time",
-        start: "Aug 2020",
-        end: "May 2021",
-        summary:
-          "Supported frontend and backend development tasks while contributing to modern web projects, maintaining internal systems, and improving workflow efficiency.",
-        highlights: ["Assisted in developing responsive website interfaces", "Worked with REST APIs and backend integrations"],
-        skills: ["Responsive interfaces", "Node.js & APIs", "Database management"],
-      },
-    ],
-  },
-]
-
-const DEFAULT_EDUCATION: SptSchool[] = [
-  {
-    school: "Lakeshore State University",
-    degree: "B.S. in Computer Science",
-    start: "Aug 2016",
-    end: "May 2020",
-    summary: "Focused on distributed systems, databases, and human-computer interaction.",
-    notes: ["Graduated with honors", "Teaching assistant for Intro to Web Development"],
-    logo: { color: "#1f7a5a", glyph: "cap" },
-  },
-  {
-    school: "Open Cloud Academy",
-    degree: "Cloud Architecture Certificate",
-    start: "Mar 2022",
-    end: "Aug 2022",
-    summary: "Designing, deploying and observing resilient services on managed cloud infrastructure.",
-    logo: { color: "#d99a1e", glyph: "cube" },
-  },
-]
-
-const DEFAULT_SKILLS: SptSkillGroup[] = [
-  { name: "Frontend", items: ["React & Next.js", "TypeScript", "Tailwind CSS", "Accessibility"] },
-  { name: "Backend", items: ["Node.js & APIs", "PostgreSQL", "GraphQL", "Redis"] },
-  { name: "Tooling", items: ["Docker", "AWS", "CI/CD", "Testing"] },
-]
-
-const DEFAULT_QUIPS = ["deployed ✓", "tests passing", "shipped!", "0 bugs (so far)", "p95 → 120ms", "merged to main"]
 
 // #region dates
 // "Jan 2025" / "January 2025" / "2021" / "Present" → months since year 0, and
@@ -331,58 +174,6 @@ function signatureOf(name: string): { d: string; width: number } {
   return { d: smoothPath(pts), width }
 }
 // #endregion signature
-
-// #region cv
-// The CV Download CV writes when there is no `cvUrl`: plain text, from the
-// same data the page shows, so it can never disagree with it.
-type CvInput = {
-  name: string
-  role: string
-  bio: string
-  email: string
-  details: string[]
-  about: string[]
-  experience: SptCompany[]
-  education: SptSchool[]
-  skills: SptSkillGroup[]
-}
-
-function buildCv(c: CvInput): string {
-  const out: string[] = []
-  const head = (t: string) => out.push("", t.toUpperCase(), "-".repeat(t.length))
-  out.push(c.name, c.role)
-  const contact = [c.email, ...c.details].filter(Boolean).join("  ·  ")
-  if (contact) out.push(contact)
-  if (c.bio) out.push("", c.bio)
-  if (c.about.length) {
-    head("About")
-    out.push(...c.about)
-  }
-  if (c.experience.length) {
-    head("Experience")
-    for (const co of c.experience) {
-      for (const r of co.roles) {
-        out.push("", r.title + " — " + co.company + (r.type ? " (" + r.type + ")" : ""), r.start + " – " + r.end)
-        if (r.summary) out.push(r.summary)
-        for (const h of r.highlights ?? []) out.push("  • " + h)
-      }
-    }
-  }
-  if (c.education.length) {
-    head("Education")
-    for (const s of c.education) {
-      out.push("", s.degree + " — " + s.school, s.start + " – " + s.end)
-      if (s.summary) out.push(s.summary)
-      for (const n of s.notes ?? []) out.push("  • " + n)
-    }
-  }
-  if (c.skills.length) {
-    head("Skills")
-    for (const g of c.skills) out.push(g.name + ": " + g.items.join(", "))
-  }
-  return out.join("\n") + "\n"
-}
-// #endregion cv
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 const norm = (s: string) => s.trim().toLowerCase()
@@ -580,8 +371,12 @@ function LogoTile({ logo, name, size = 22, round = false }: { logo?: SptLogo; na
 }
 
 // The portrait drawn when there is no photo: shoulders, a face that blinks, curls.
-function Portrait({ uid, skin, hair, shirt, backdrop }: { uid: string; skin: string; hair: string; shirt: string; backdrop: string }) {
+function Portrait({ uid }: { uid: string }) {
   const g = uid + "-bd"
+  const skin = "#c68e6e"
+  const hair = "#231812"
+  const shirt = "#ebe6dc"
+  const backdrop = "#cfc0a6"
   return (
     <svg className="spt-portrait" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
       <defs>
@@ -720,40 +515,27 @@ type Quip = { id: number; text: string }
 type Key = "about" | "experience" | "education" | "skills" | "contact"
 
 export default function SidebarPortfolioTemplate({
-  name = "Oliver Rowland",
-  role = "Full Stack Developer",
-  bio = "Focused on high-performance web development, clean interfaces, and reliable backend systems.",
+  name,
+  role,
+  bio,
   avatarSrc,
-  avatar,
-  signature = true,
-  details = DEFAULT_DETAILS,
-  socials = DEFAULT_SOCIALS,
-  email = "hello@oliverrowland.dev",
+  details,
+  socials,
+  email,
   cvUrl,
-  headline = "Full Stack Developer",
-  tagline = "Building scalable web applications with clean architecture, modern tools, and thoughtful user experience.",
-  heroQuips = DEFAULT_QUIPS,
-  about = DEFAULT_ABOUT,
-  keySkills = DEFAULT_KEY_SKILLS,
-  experience = DEFAULT_EXPERIENCE,
-  education = DEFAULT_EDUCATION,
-  skills = DEFAULT_SKILLS,
-  contactTitle = "Let's build something good",
-  contactText = "Have a product in mind, a team that needs another pair of hands, or just want to talk shop? My inbox is open, and I usually reply within a day.",
-  available = true,
-  timeZone = "America/Chicago",
-  city = "Houston",
-  labels: labelsIn,
-  accent = "#e5553b",
-  paper = "#faf6f0",
-  ink = "#1f1512",
-  darkPaper = "#15110e",
-  darkInk = "#f1ebe3",
-  themeToggle = true,
-  height = "100svh",
-  className = "",
+  headline,
+  tagline,
+  heroQuips,
+  about,
+  keySkills,
+  experience,
+  education,
+  skills,
+  contactTitle,
+  contactText,
+  timeZone,
+  city,
 }: SidebarPortfolioTemplateProps) {
-  const L = { ...DEFAULT_LABELS, ...labelsIn }
   const uid = React.useId().replace(/:/g, "")
   const rootRef = React.useRef(null as HTMLDivElement | null)
   const scrollRef = React.useRef(null as HTMLDivElement | null)
@@ -784,14 +566,13 @@ export default function SidebarPortfolioTemplate({
     timers.current.push(window.setTimeout(fn, ms))
   }
 
-  const aboutParas = (Array.isArray(about) ? about : [about]).filter(Boolean)
   const sig = React.useMemo(() => signatureOf(name), [name])
   const sections = (
     [
-      ["about", L.about, aboutParas.length > 0 || keySkills.length > 0],
-      ["experience", L.experience, experience.length > 0],
-      ["education", L.education, education.length > 0],
-      ["skills", L.skills, skills.length > 0],
+      ["about", "About", about.length > 0 || keySkills.length > 0],
+      ["experience", "Experience", experience.length > 0],
+      ["education", "Education", education.length > 0],
+      ["skills", "Skills", skills.length > 0],
     ] as [Key, string, boolean][]
   ).filter((s) => s[2])
   const sid = (k: Key) => uid + "-" + k
@@ -928,30 +709,6 @@ export default function SidebarPortfolioTemplate({
     }
   }
 
-  const downloadCv = () => {
-    if (cvUrl) return
-    const text = buildCv({
-      name,
-      role,
-      bio,
-      email,
-      details: details.map((d) => d.label),
-      about: aboutParas,
-      experience,
-      education,
-      skills,
-    })
-    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }))
-    const a = document.createElement("a")
-    a.href = url
-    a.download = (name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") || "cv") + "-cv.txt"
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    later(() => URL.revokeObjectURL(url), 1000)
-    say("CV downloaded")
-  }
-
   // The page is dark when <html> has the `dark` class. The root layout sets it
   // before first paint from this saved choice, or else from the system theme.
   const flipTheme = () => {
@@ -1017,24 +774,7 @@ export default function SidebarPortfolioTemplate({
   const firstLogos = experience.slice(0, 3)
 
   return (
-    <div
-      ref={rootRef}
-      className={"spt-root " + className}
-      data-motion={reduced === false ? "on" : "off"}
-      style={
-        {
-          height,
-          "--spt-h": height,
-          "--spt-accent": accent,
-          "--spt-paper-l": paper,
-          "--spt-ink-l": ink,
-          "--spt-paper-d": darkPaper,
-          "--spt-ink-d": darkInk,
-          "--spt-serif": '"Iowan Old Style","Palatino Linotype","URW Palladio L",P052,Palatino,"Book Antiqua",Georgia,serif',
-          "--spt-sans": 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',
-        } as React.CSSProperties
-      }
-    >
+    <div ref={rootRef} className="spt-root" data-motion={reduced === false ? "on" : "off"}>
       <div className="spt-scroll" ref={scrollRef} aria-hidden={dialog || undefined}>
         <div className="spt-grid">
           {/* ---------- sidebar ---------- */}
@@ -1044,13 +784,7 @@ export default function SidebarPortfolioTemplate({
                 {avatarSrc ? (
                   <Image src={avatarSrc} alt={name} width={76} height={76} />
                 ) : (
-                  <Portrait
-                    uid={uid}
-                    skin={avatar?.skin ?? "#c68e6e"}
-                    hair={avatar?.hair ?? "#231812"}
-                    shirt={avatar?.shirt ?? "#ebe6dc"}
-                    backdrop={avatar?.backdrop ?? "#cfc0a6"}
-                  />
+                  <Portrait uid={uid} />
                 )}
               </div>
               <div>
@@ -1058,20 +792,18 @@ export default function SidebarPortfolioTemplate({
                 <p className="spt-role">{role}</p>
               </div>
             </div>
-            {bio && <p className="spt-bio">{bio}</p>}
-            {signature && (
-              <button
-                type="button"
-                className="spt-sig"
-                onClick={() => setSigRun((n) => n + 1)}
-                aria-label={"Signature of " + name + ". Click to sign again."}
-                title="Sign again"
-              >
-                <svg key={sigRun} viewBox={"0 0 " + sig.width + " 52"} width={sig.width * 1.25} height={65} aria-hidden="true">
-                  <path d={sig.d} pathLength={1} fill="none" stroke="currentColor" strokeWidth={1.35} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            )}
+            <p className="spt-bio">{bio}</p>
+            <button
+              type="button"
+              className="spt-sig"
+              onClick={() => setSigRun((n) => n + 1)}
+              aria-label={"Signature of " + name + ". Click to sign again."}
+              title="Sign again"
+            >
+              <svg key={sigRun} viewBox={"0 0 " + sig.width + " 52"} width={sig.width * 1.25} height={65} aria-hidden="true">
+                <path d={sig.d} pathLength={1} fill="none" stroke="currentColor" strokeWidth={1.35} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
             <hr className="spt-rule" />
             {details.length > 0 && (
               <ul className="spt-details">
@@ -1098,17 +830,10 @@ export default function SidebarPortfolioTemplate({
                 </ul>
               )}
               <div className="spt-actions">
-                {cvUrl ? (
-                  <a className="spt-btn spt-btn-dark" href={cvUrl} download target="_blank" rel="noreferrer">
-                    <DownloadIcon />
-                    {L.downloadCv}
-                  </a>
-                ) : (
-                  <button type="button" className="spt-btn spt-btn-dark" onClick={downloadCv}>
-                    <DownloadIcon />
-                    {L.downloadCv}
-                  </button>
-                )}
+                <a className="spt-btn spt-btn-dark" href={cvUrl} download target="_blank" rel="noreferrer">
+                  <DownloadIcon />
+                  Download CV
+                </a>
                 <button type="button" className="spt-btn spt-btn-soft" onClick={copyEmail} aria-label={"Copy " + email} title={"Copy " + email}>
                   <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                     <SocialIcon icon="mail" />
@@ -1151,22 +876,20 @@ export default function SidebarPortfolioTemplate({
                 ))}
               </ul>
               <div className="spt-nav-end">
-                {themeToggle && (
-                  <button type="button" className="spt-theme" onClick={flipTheme} aria-label="Toggle dark mode" title="Toggle dark mode">
-                    <svg className="spt-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinejoin="round">
-                      <path d="M13.4 9.8A5.6 5.6 0 0 1 6.2 2.6a5.6 5.6 0 1 0 7.2 7.2Z" />
-                    </svg>
-                    <svg className="spt-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round">
-                      <circle cx="8" cy="8" r="3" />
-                      <path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1" />
-                    </svg>
-                  </button>
-                )}
-                <button type="button" className="spt-btn spt-btn-dark spt-contact-btn" onClick={openDialog} aria-label={L.contactMe}>
+                <button type="button" className="spt-theme" onClick={flipTheme} aria-label="Toggle dark mode" title="Toggle dark mode">
+                  <svg className="spt-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinejoin="round">
+                    <path d="M13.4 9.8A5.6 5.6 0 0 1 6.2 2.6a5.6 5.6 0 1 0 7.2 7.2Z" />
+                  </svg>
+                  <svg className="spt-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round">
+                    <circle cx="8" cy="8" r="3" />
+                    <path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1" />
+                  </svg>
+                </button>
+                <button type="button" className="spt-btn spt-btn-dark spt-contact-btn" onClick={openDialog} aria-label="Contact Me">
                   <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinejoin="round">
                     <path d="M7 1.6c3 0 5.4 2 5.4 4.6S10 10.8 7 10.8c-.6 0-1.2-.1-1.8-.2L2.4 12l.7-2.4C2.1 8.7 1.6 7.5 1.6 6.2 1.6 3.6 4 1.6 7 1.6Z" />
                   </svg>
-                  <span className="spt-cm-label">{L.contactMe}</span>
+                  <span className="spt-cm-label">Contact Me</span>
                 </button>
               </div>
             </nav>
@@ -1198,7 +921,7 @@ export default function SidebarPortfolioTemplate({
                   ))}
                 </div>
                 <h1 className="spt-h1 spt-serif">{headline}</h1>
-                {tagline && <p className="spt-tagline">{tagline}</p>}
+                <p className="spt-tagline">{tagline}</p>
                 {experience.length > 0 && (
                   <button type="button" className="spt-cta" onClick={() => go("experience")}>
                     <span className="spt-stack">
@@ -1206,7 +929,7 @@ export default function SidebarPortfolioTemplate({
                         <LogoTile key={i} logo={co.logo} name={co.company} size={20} round />
                       ))}
                     </span>
-                    {L.viewExperience}
+                    View Experience
                     <svg className="spt-cta-arrow" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
                     </svg>
@@ -1219,16 +942,16 @@ export default function SidebarPortfolioTemplate({
                 <section id={sid("about")} aria-labelledby={sid("about") + "-h"} className="spt-sec">
                   <div {...reveal("about")}>
                     <h2 id={sid("about") + "-h"} className="spt-h2 spt-serif">
-                      {L.about}
+                      About
                     </h2>
-                    {aboutParas.map((p, i) => (
+                    {about.map((p, i) => (
                       <p key={i} className="spt-p">
                         {p}
                       </p>
                     ))}
                     {keySkills.length > 0 && (
                       <>
-                        <p className="spt-label">{L.keySkills}</p>
+                        <p className="spt-label">Key skills:</p>
                         <ul className="spt-chips">
                           {keySkills.map((s) => {
                             const n = skillCount(s)
@@ -1260,7 +983,7 @@ export default function SidebarPortfolioTemplate({
                 <section id={sid("experience")} aria-labelledby={sid("experience") + "-h"} className="spt-sec">
                   <div {...reveal("experience")}>
                     <h2 id={sid("experience") + "-h"} className="spt-h2 spt-serif">
-                      {L.experience}
+                      Experience
                     </h2>
                     {focusSkill && (
                       <p className="spt-filter" role="status">
@@ -1334,7 +1057,7 @@ export default function SidebarPortfolioTemplate({
                 <section id={sid("education")} aria-labelledby={sid("education") + "-h"} className="spt-sec">
                   <div {...reveal("education")}>
                     <h2 id={sid("education") + "-h"} className="spt-h2 spt-serif">
-                      {L.education}
+                      Education
                     </h2>
                     <ul className="spt-edus">
                       {education.map((s, i) => {
@@ -1388,7 +1111,7 @@ export default function SidebarPortfolioTemplate({
                 <section id={sid("skills")} aria-labelledby={sid("skills") + "-h"} className="spt-sec">
                   <div {...reveal("skills")}>
                     <h2 id={sid("skills") + "-h"} className="spt-h2 spt-serif">
-                      {L.skills}
+                      Skills
                     </h2>
                     <dl className="spt-groups">
                       {skills.map((g) => (
@@ -1411,16 +1134,10 @@ export default function SidebarPortfolioTemplate({
               {/* contact */}
               <section id={sid("contact")} aria-labelledby={sid("contact") + "-h"} className="spt-sec spt-contact">
                 <div {...reveal("contact")}>
-                  {available && (
-                    <p className="spt-status">
-                      <span className="spt-dot" aria-hidden="true" />
-                      Available for new projects
-                    </p>
-                  )}
                   <h2 id={sid("contact") + "-h"} className="spt-h2 spt-serif">
                     {contactTitle}
                   </h2>
-                  {contactText && <p className="spt-p">{contactText}</p>}
+                  <p className="spt-p">{contactText}</p>
                   <div className="spt-mailrow">
                     <button type="button" className="spt-email" onClick={copyEmail}>
                       <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -1430,7 +1147,7 @@ export default function SidebarPortfolioTemplate({
                       <span className="spt-copy">Copy</span>
                     </button>
                     <button type="button" className="spt-btn spt-btn-dark" onClick={openDialog}>
-                      {L.contactMe}
+                      Contact Me
                     </button>
                   </div>
                   <footer className="spt-foot">
