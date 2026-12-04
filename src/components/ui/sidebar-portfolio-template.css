@@ -135,19 +135,12 @@
 .spt-fold>div{overflow:hidden}
 
 /* skills */
-.spt-tabs{position:relative;display:inline-flex;gap:2px;padding:3px;border-radius:6px;background:var(--spt-soft);margin:0 0 18px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.spt-tabs button{position:relative;z-index:1;height:28px;padding:0 12px;font-size:12px;color:var(--spt-muted);border-radius:4px;transition:color .2s;white-space:nowrap}
-.spt-tabs button[aria-selected="true"]{color:var(--spt-ink)}
-.spt-tab-pill{position:absolute;top:3px;left:0;height:28px;border-radius:4px;background:var(--spt-paper);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--spt-line);transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s cubic-bezier(.3,1.3,.5,1)}
-.spt-skills{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.spt-skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--spt-line)}
-.spt-skill-name{font-size:13px}
-.spt-skill-name small{margin-left:8px;font-size:11px;color:var(--spt-faint)}
-.spt-skill-lvl{font-size:11px;color:var(--spt-muted);text-align:right}
-.spt-meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(20,1fr);gap:2px;height:6px}
-.spt-meter i{border-radius:1px;background:var(--spt-soft2);transition:background .3s;transition-delay:calc(var(--i) * 22ms)}
-.spt-meter i[data-on]{background:var(--spt-ink)}
-.spt-skill:hover .spt-meter i[data-on]{background:var(--spt-accent)}
+.spt-groups{display:grid;gap:16px;margin:0}
+.spt-group{display:grid;gap:8px}
+.spt-group dt{font-size:12.5px;font-weight:500;line-height:25px}
+.spt-group dd{margin:0}
+.spt-pills{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.spt-pills li{display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:3px;font-size:12px;color:var(--spt-muted);box-shadow:inset 0 0 0 1px var(--spt-line)}
 
 /* contact */
 .spt-contact{padding-bottom:30px}
@@ -206,6 +199,7 @@
 .spt-contact-btn .spt-cm-label{display:inline}
 .spt-h1{font-size:44px}
 .spt-links{gap:4px}
+.spt-group{grid-template-columns:132px minmax(0,1fr);gap:14px}
 }
 @container spt (min-width:880px){
 .spt-grid{grid-template-columns:minmax(260px,300px) minmax(0,1fr)}

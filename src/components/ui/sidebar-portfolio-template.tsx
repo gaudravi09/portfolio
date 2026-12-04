@@ -4,7 +4,7 @@
 // paper page with a sticky profile sidebar (portrait, bio, a signature that
 // writes itself, details, socials, a CV download) and a reading column: a
 // line-drawn hero with little things orbiting the developer, About with key
-// skills, an Experience timeline, Education, Skills and Contact.
+// skills, an Experience timeline, Education, Skills by group and Contact.
 //
 // It is meant to be used, not just looked at. The nav follows the scroll and
 // glides between sections. Click a key skill and the timeline lights up the
@@ -49,8 +49,7 @@ export type SptSchool = {
   notes?: string[]
   logo?: SptLogo
 }
-export type SptSkill = { name: string; level: number; years?: number }
-export type SptSkillGroup = { name: string; items: SptSkill[] }
+export type SptSkillGroup = { name: string; items: string[] }
 export type SptLabels = {
   about: string
   experience: string
@@ -61,7 +60,6 @@ export type SptLabels = {
   keySkills: string
   viewExperience: string
   downloadCv: string
-  all: string
 }
 
 export interface SidebarPortfolioTemplateProps {
@@ -119,7 +117,6 @@ const DEFAULT_LABELS: SptLabels = {
   keySkills: "Key skills:",
   viewExperience: "View Experience",
   downloadCv: "Download CV",
-  all: "All",
 }
 
 const DEFAULT_DETAILS: SptDetail[] = [
@@ -230,33 +227,9 @@ const DEFAULT_EDUCATION: SptSchool[] = [
 ]
 
 const DEFAULT_SKILLS: SptSkillGroup[] = [
-  {
-    name: "Frontend",
-    items: [
-      { name: "React & Next.js", level: 95, years: 5 },
-      { name: "TypeScript", level: 90, years: 5 },
-      { name: "Tailwind CSS", level: 88, years: 4 },
-      { name: "Accessibility", level: 78, years: 3 },
-    ],
-  },
-  {
-    name: "Backend",
-    items: [
-      { name: "Node.js & APIs", level: 92, years: 5 },
-      { name: "PostgreSQL", level: 84, years: 4 },
-      { name: "GraphQL", level: 76, years: 3 },
-      { name: "Redis", level: 68, years: 2 },
-    ],
-  },
-  {
-    name: "Tooling",
-    items: [
-      { name: "Docker", level: 82, years: 4 },
-      { name: "AWS", level: 74, years: 3 },
-      { name: "CI/CD", level: 80, years: 4 },
-      { name: "Testing", level: 86, years: 5 },
-    ],
-  },
+  { name: "Frontend", items: ["React & Next.js", "TypeScript", "Tailwind CSS", "Accessibility"] },
+  { name: "Backend", items: ["Node.js & APIs", "PostgreSQL", "GraphQL", "Redis"] },
+  { name: "Tooling", items: ["Docker", "AWS", "CI/CD", "Testing"] },
 ]
 
 const DEFAULT_QUIPS = ["deployed ✓", "tests passing", "shipped!", "0 bugs (so far)", "p95 → 120ms", "merged to main"]
@@ -403,14 +376,13 @@ function buildCv(c: CvInput): string {
   }
   if (c.skills.length) {
     head("Skills")
-    for (const g of c.skills) out.push(g.name + ": " + g.items.map((i) => i.name).join(", "))
+    for (const g of c.skills) out.push(g.name + ": " + g.items.join(", "))
   }
   return out.join("\n") + "\n"
 }
 // #endregion cv
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
-const levelName = (n: number) => (n >= 90 ? "Expert" : n >= 80 ? "Advanced" : n >= 65 ? "Proficient" : "Familiar")
 const norm = (s: string) => s.trim().toLowerCase()
 
 // #region browser state
@@ -784,7 +756,6 @@ export default function SidebarPortfolioTemplate({
   const rootRef = React.useRef(null as HTMLDivElement | null)
   const scrollRef = React.useRef(null as HTMLDivElement | null)
   const linksRef = React.useRef(null as HTMLUListElement | null)
-  const tabsRef = React.useRef(null as HTMLDivElement | null)
   const artRef = React.useRef(null as HTMLDivElement | null)
   const dotRefs = React.useRef<(SVGCircleElement | null)[]>([])
   const openerRef = React.useRef(null as HTMLElement | null)
@@ -799,8 +770,6 @@ export default function SidebarPortfolioTemplate({
   const [stuck, setStuck] = React.useState(false)
   const [pill, setPill] = React.useState(null as { x: number; w: number } | null)
   const [focusSkill, setFocusSkill] = React.useState(null as string | null)
-  const [tab, setTab] = React.useState(0)
-  const [tabPill, setTabPill] = React.useState(null as { x: number; w: number } | null)
   const [openEdu, setOpenEdu] = React.useState(null as number | null)
   const [dialog, setDialog] = React.useState(false)
   const [draft, setDraft] = React.useState({ from: "", message: "" })
@@ -808,7 +777,6 @@ export default function SidebarPortfolioTemplate({
   const [quips, setQuips] = React.useState([] as Quip[])
   const [sigRun, setSigRun] = React.useState(0)
   const [seen, setSeen] = React.useState({} as { [k: string]: boolean })
-  const [lit, setLit] = React.useState(false)
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms))
@@ -825,8 +793,6 @@ export default function SidebarPortfolioTemplate({
     ] as [Key, string, boolean][]
   ).filter((s) => s[2])
   const sid = (k: Key) => uid + "-" + k
-  const group = skills[Math.min(tab, skills.length)] as SptSkillGroup | undefined
-  const shownSkills = tab >= skills.length ? skills.flatMap((g) => g.items) : group?.items ?? []
 
   /* pending toasts and quips are dropped when the page goes away */
   React.useEffect(() => {
@@ -868,13 +834,11 @@ export default function SidebarPortfolioTemplate({
     }
   }, [spy])
 
-  /* the pill under the active nav link, and the one under the skills tab */
+  /* the pill under the active nav link */
   useIsoLayoutEffect(() => {
     const measure = () => {
       const a = linksRef.current?.querySelector<HTMLElement>('a[aria-current="true"]')
       setPill(a ? { x: a.offsetLeft, w: a.offsetWidth } : null)
-      const t = tabsRef.current?.querySelector<HTMLElement>('button[aria-selected="true"]')
-      setTabPill(t ? { x: t.offsetLeft, w: t.offsetWidth } : null)
     }
     measure()
     const el = rootRef.current
@@ -882,7 +846,7 @@ export default function SidebarPortfolioTemplate({
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [active, tab, skills.length])
+  }, [active])
 
   /* sections fade up as they scroll in */
   React.useEffect(() => {
@@ -898,19 +862,6 @@ export default function SidebarPortfolioTemplate({
     sc.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [reduced, sections.length])
-
-  /* the skill meters fill once they are seen, and again on every tab */
-  React.useEffect(() => {
-    if (reduced !== false) return setLit(true)
-    setLit(false)
-    if (!seen.skills) return
-    let b = 0
-    const a = requestAnimationFrame(() => (b = requestAnimationFrame(() => setLit(true))))
-    return () => {
-      cancelAnimationFrame(a)
-      cancelAnimationFrame(b)
-    }
-  }, [tab, seen.skills, reduced])
 
   /* orbiting dots */
   React.useEffect(() => {
@@ -1437,52 +1388,20 @@ export default function SidebarPortfolioTemplate({
                     <h2 id={sid("skills") + "-h"} className="spt-h2 spt-serif">
                       {L.skills}
                     </h2>
-                    {skills.length > 1 && (
-                      <div className="spt-tabs" role="tablist" aria-label={L.skills} ref={tabsRef}>
-                        <span className="spt-tab-pill" aria-hidden="true" style={{ width: tabPill?.w ?? 0, transform: "translateX(" + (tabPill?.x ?? 0) + "px)", opacity: tabPill ? 1 : 0 }} />
-                        {[...skills.map((g) => g.name), L.all].map((label, i) => (
-                          <button
-                            key={label + i}
-                            type="button"
-                            role="tab"
-                            aria-selected={tab === i}
-                            aria-controls={uid + "-skills-panel"}
-                            onClick={() => setTab(i)}
-                            onKeyDown={(e) => {
-                              const n = skills.length + 1
-                              const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0
-                              if (!d) return
-                              e.preventDefault()
-                              const next = (i + d + n) % n
-                              setTab(next)
-                              ;(e.currentTarget.parentElement?.querySelectorAll("button")[next] as HTMLButtonElement | undefined)?.focus()
-                            }}
-                            tabIndex={tab === i ? 0 : -1}
-                          >
-                            {label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    <ul className="spt-skills" id={uid + "-skills-panel"} role={skills.length > 1 ? "tabpanel" : undefined}>
-                      {shownSkills.map((s, i) => {
-                        const cells = Math.round((Math.max(0, Math.min(100, s.level)) / 100) * 20)
-                        return (
-                          <li key={tab + "-" + s.name + i} className="spt-skill">
-                            <span className="spt-skill-name">
-                              {s.name}
-                              {s.years ? <small>{s.years + (s.years === 1 ? " yr" : " yrs")}</small> : null}
-                            </span>
-                            <span className="spt-skill-lvl">{levelName(s.level)}</span>
-                            <span className="spt-meter" role="img" aria-label={s.level + " out of 100"}>
-                              {Array.from({ length: 20 }, (_, c) => (
-                                <SkillCell key={c} i={c} on={c < cells} lit={lit} />
+                    <dl className="spt-groups">
+                      {skills.map((g) => (
+                        <div key={g.name} className="spt-group">
+                          <dt>{g.name}</dt>
+                          <dd>
+                            <ul className="spt-pills">
+                              {g.items.map((item) => (
+                                <li key={item}>{item}</li>
                               ))}
-                            </span>
-                          </li>
-                        )
-                      })}
-                    </ul>
+                            </ul>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
                 </section>
               )}
@@ -1591,10 +1510,6 @@ export default function SidebarPortfolioTemplate({
       )}
     </div>
   )
-}
-
-function SkillCell({ i, on, lit }: { i: number; on: boolean; lit: boolean }) {
-  return <i style={{ "--i": i } as React.CSSProperties} data-on={on && lit ? "" : undefined} />
 }
 
 function DownloadIcon() {
