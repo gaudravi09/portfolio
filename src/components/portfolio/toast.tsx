@@ -1,5 +1,5 @@
-import { Icon } from "@/components/icons"
-import type { ToastMessage } from "@/hooks/use-toast"
+import { Icon } from '@/components/icons';
+import type { ToastMessage } from '@/hooks/use-toast';
 
 /** The message bubble, plus a live region so screen readers hear it. */
 export function Toast({ toast }: { toast: ToastMessage | null }) {
@@ -15,5 +15,5 @@ export function Toast({ toast }: { toast: ToastMessage | null }) {
         </div>
       )}
     </>
-  )
+  );
 }

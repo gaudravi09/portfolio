@@ -1,11 +1,11 @@
-import * as React from "react"
+import * as React from 'react';
 
-const QUERY = "(prefers-reduced-motion: reduce)"
+const QUERY = '(prefers-reduced-motion: reduce)';
 
 function subscribe(notify: () => void) {
-  const mq = window.matchMedia(QUERY)
-  mq.addEventListener("change", notify)
-  return () => mq.removeEventListener("change", notify)
+  const mq = window.matchMedia(QUERY);
+  mq.addEventListener('change', notify);
+  return () => mq.removeEventListener('change', notify);
 }
 
 /**
@@ -14,5 +14,9 @@ function subscribe(notify: () => void) {
  * answer arrives right after.
  */
 export function useReducedMotion(): boolean | null {
-  return React.useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => null)
+  return React.useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches,
+    () => null
+  );
 }

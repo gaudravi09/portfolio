@@ -1,45 +1,45 @@
-import * as React from "react"
-import { Icon } from "@/components/icons"
-import { ThemeToggle } from "./theme-toggle"
+import * as React from 'react';
+import { Icon } from '@/components/icons';
+import { ThemeToggle } from './theme-toggle';
 
-export type NavItem<K extends string> = { key: K; label: string }
+export type NavItem<K extends string> = { key: K; label: string };
 
 type SectionNavProps<K extends string> = {
-  items: NavItem<K>[]
+  items: NavItem<K>[];
   /** The section being read, which gets the pill. */
-  active: K | null
+  active: K | null;
   /** Whether the page has scrolled, which draws the nav's bottom border. */
-  stuck: boolean
-  onNavigate: (key: K) => void
-  onTop: () => void
-  onContact: (e: React.MouseEvent<HTMLElement>) => void
-}
+  stuck: boolean;
+  onNavigate: (key: K) => void;
+  onTop: () => void;
+  onContact: (e: React.MouseEvent<HTMLElement>) => void;
+};
 
 /** The sticky bar over the reading column: section links, the theme toggle and Contact Me. */
 export function SectionNav<K extends string>({ items, active, stuck, onNavigate, onTop, onContact }: SectionNavProps<K>) {
-  const linksRef = React.useRef<HTMLUListElement | null>(null)
-  const pillRef = React.useRef<HTMLLIElement | null>(null)
+  const linksRef = React.useRef<HTMLUListElement | null>(null);
+  const pillRef = React.useRef<HTMLLIElement | null>(null);
 
   // Slide the pill under the active link, and keep it there when the bar resizes.
   React.useLayoutEffect(() => {
-    const links = linksRef.current
-    const pill = pillRef.current
-    if (!links || !pill) return
+    const links = linksRef.current;
+    const pill = pillRef.current;
+    if (!links || !pill) return;
     const place = () => {
-      const link = links.querySelector<HTMLElement>('a[aria-current="true"]')
-      pill.style.opacity = link ? "1" : "0"
-      pill.style.width = (link?.offsetWidth ?? 0) + "px"
-      pill.style.transform = "translateX(" + (link?.offsetLeft ?? 0) + "px)"
-    }
-    place()
-    if (typeof ResizeObserver === "undefined") return
-    const ro = new ResizeObserver(place)
-    ro.observe(links)
-    return () => ro.disconnect()
-  }, [active])
+      const link = links.querySelector<HTMLElement>('a[aria-current="true"]');
+      pill.style.opacity = link ? '1' : '0';
+      pill.style.width = (link?.offsetWidth ?? 0) + 'px';
+      pill.style.transform = 'translateX(' + (link?.offsetLeft ?? 0) + 'px)';
+    };
+    place();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(place);
+    ro.observe(links);
+    return () => ro.disconnect();
+  }, [active]);
 
   return (
-    <nav className="spt-nav" data-stuck={stuck ? "" : undefined} aria-label="Sections">
+    <nav className="spt-nav" data-stuck={stuck ? '' : undefined} aria-label="Sections">
       <button type="button" className="spt-mark" aria-label="Back to top" onClick={onTop}>
         <Icon name="user" />
       </button>
@@ -48,11 +48,11 @@ export function SectionNav<K extends string>({ items, active, stuck, onNavigate,
         {items.map((item) => (
           <li key={item.key}>
             <a
-              href={"#" + item.key}
-              aria-current={active === item.key ? "true" : undefined}
+              href={'#' + item.key}
+              aria-current={active === item.key ? 'true' : undefined}
               onClick={(e) => {
-                e.preventDefault()
-                onNavigate(item.key)
+                e.preventDefault();
+                onNavigate(item.key);
               }}
             >
               {item.label}
@@ -68,5 +68,5 @@ export function SectionNav<K extends string>({ items, active, stuck, onNavigate,
         </button>
       </div>
     </nav>
-  )
+  );
 }

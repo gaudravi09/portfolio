@@ -1,17 +1,17 @@
-import { roleUses, sameSkill } from "@/lib/skills"
-import type { Company, Role } from "@/types/resume"
-import { LogoTile } from "../graphics/logo-tile"
-import { DateRange } from "./date-range"
-import { Section } from "./section"
+import { roleUses, sameSkill } from '@/lib/skills';
+import type { Company, Role } from '@/types/resume';
+import { LogoTile } from '../graphics/logo-tile';
+import { DateRange } from './date-range';
+import { Section } from './section';
 
 type ExperienceProps = {
-  id: string
-  experience: Company[]
+  id: string;
+  experience: Company[];
   /** Roles that used this skill are lit, and the rest are dimmed. */
-  focusSkill: string | null
-  onPickSkill: (skill: string, jump: boolean) => void
-  onClearSkill: () => void
-}
+  focusSkill: string | null;
+  onPickSkill: (skill: string, jump: boolean) => void;
+  onClearSkill: () => void;
+};
 
 /** The timeline: one logo and rail per company, with its roles down the rail. */
 export function Experience({ id, experience, focusSkill, onPickSkill, onClearSkill }: ExperienceProps) {
@@ -29,7 +29,7 @@ export function Experience({ id, experience, focusSkill, onPickSkill, onClearSki
       )}
       <ol className="spt-tl">
         {experience.map((co, ci) => (
-          <li key={ci} className="spt-co" data-multi={co.roles.length > 1 ? "" : undefined}>
+          <li key={ci} className="spt-co" data-multi={co.roles.length > 1 ? '' : undefined}>
             <LogoTile logo={co.logo} name={co.company} />
             <div className="spt-roles">
               {co.roles.map((role, ri) => (
@@ -40,15 +40,15 @@ export function Experience({ id, experience, focusSkill, onPickSkill, onClearSki
         ))}
       </ol>
     </Section>
-  )
+  );
 }
 
-type RoleEntryProps = Pick<ExperienceProps, "focusSkill" | "onPickSkill"> & { role: Role; company: string }
+type RoleEntryProps = Pick<ExperienceProps, 'focusSkill' | 'onPickSkill'> & { role: Role; company: string };
 
 function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
-  const hit = focusSkill ? roleUses(role, focusSkill) : false
+  const hit = focusSkill ? roleUses(role, focusSkill) : false;
   return (
-    <article className="spt-role" data-hit={hit ? "" : undefined} data-dim={focusSkill && !hit ? "" : undefined}>
+    <article className="spt-role" data-hit={hit ? '' : undefined} data-dim={focusSkill && !hit ? '' : undefined}>
       <div className="spt-role-head">
         <div>
           <h3 className="spt-serif">{role.title}</h3>
@@ -57,7 +57,7 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
             {role.client && (
               <>
                 <span aria-hidden="true">•</span>
-                Client:{" "}
+                Client:{' '}
                 {role.client.href ? (
                   <a href={role.client.href} target="_blank" rel="noreferrer">
                     {role.client.name}
@@ -91,5 +91,5 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
         </ul>
       )}
     </article>
-  )
+  );
 }

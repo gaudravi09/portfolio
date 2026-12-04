@@ -1,8 +1,8 @@
-import * as React from "react"
+import * as React from 'react';
 
 function subscribe(notify: () => void) {
-  const tick = window.setInterval(notify, 30000)
-  return () => clearInterval(tick)
+  const tick = window.setInterval(notify, 30000);
+  return () => clearInterval(tick);
 }
 
 /**
@@ -10,6 +10,10 @@ function subscribe(notify: () => void) {
  * the server, so the first client render matches it.
  */
 export function useNow(): Date | null {
-  const minute = React.useSyncExternalStore(subscribe, () => Math.floor(Date.now() / 60000), () => null)
-  return React.useMemo(() => (minute === null ? null : new Date(minute * 60000)), [minute])
+  const minute = React.useSyncExternalStore(
+    subscribe,
+    () => Math.floor(Date.now() / 60000),
+    () => null
+  );
+  return React.useMemo(() => (minute === null ? null : new Date(minute * 60000)), [minute]);
 }

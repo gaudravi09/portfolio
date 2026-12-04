@@ -1,7 +1,7 @@
-import * as React from "react"
-import type { Project } from "@/types/resume"
-import { LogoTile } from "../graphics/logo-tile"
-import { Section } from "./section"
+import * as React from 'react';
+import type { Project } from '@/types/resume';
+import { LogoTile } from '../graphics/logo-tile';
+import { Section } from './section';
 
 export function Projects({ id, projects }: { id: string; projects: Project[] }) {
   return (
@@ -44,5 +44,5 @@ export function Projects({ id, projects }: { id: string; projects: Project[] }) 
         ))}
       </ul>
     </Section>
-  )
+  );
 }

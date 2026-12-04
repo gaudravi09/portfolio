@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
-import Link from "next/link"
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: "Page not found | Ravi Gaud",
-}
+  title: 'Page not found | Ravi Gaud'
+};
 
 export default function NotFound() {
   return (
@@ -12,5 +12,5 @@ export default function NotFound() {
       <p>This site has a single page, and this address is not it.</p>
       <Link href="/">Back to the portfolio</Link>
     </main>
-  )
+  );
 }

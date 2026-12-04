@@ -1,5 +1,5 @@
-import type { SkillGroup } from "@/types/resume"
-import { Section } from "./section"
+import type { SkillGroup } from '@/types/resume';
+import { Section } from './section';
 
 export function Skills({ id, skills }: { id: string; skills: SkillGroup[] }) {
   return (
@@ -19,5 +19,5 @@ export function Skills({ id, skills }: { id: string; skills: SkillGroup[] }) {
         ))}
       </dl>
     </Section>
-  )
+  );
 }

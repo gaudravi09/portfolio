@@ -1,12 +1,12 @@
-import * as React from "react"
+import * as React from 'react';
 
 // The portrait drawn when there is no photo: shoulders, a face that blinks, curls.
 export function Portrait() {
-  const g = React.useId().replace(/[^A-Za-z0-9_-]/g, "") + "-backdrop"
-  const skin = "#c68e6e"
-  const hair = "#231812"
-  const shirt = "#ebe6dc"
-  const backdrop = "#cfc0a6"
+  const g = React.useId().replace(/[^A-Za-z0-9_-]/g, '') + '-backdrop';
+  const skin = '#c68e6e';
+  const hair = '#231812';
+  const shirt = '#ebe6dc';
+  const backdrop = '#cfc0a6';
   return (
     <svg className="spt-portrait" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
       <defs>
@@ -16,7 +16,7 @@ export function Portrait() {
         </radialGradient>
       </defs>
       <rect width="88" height="88" fill={backdrop} />
-      <rect width="88" height="88" fill={"url(#" + g + ")"} />
+      <rect width="88" height="88" fill={'url(#' + g + ')'} />
       <path d="M6 88c2-17 17-26 38-26s36 9 38 26Z" fill={shirt} />
       <path d="M35 50v12c4 5 14 5 18 0V50Z" fill={skin} />
       <path d="M35 57c4 3 14 3 18 0v5c-4 5-14 5-18 0Z" fill="#000" opacity="0.14" />
@@ -44,5 +44,5 @@ export function Portrait() {
       <path d="M44.4 41.4c-.8 3.2-1.8 5-.2 6" fill="none" stroke="#000" strokeOpacity="0.28" strokeWidth="1.1" strokeLinecap="round" />
       <path d="M39.4 51c3 2.2 7 2.2 9.8 0" fill="none" stroke="#7a3a2c" strokeWidth="1.3" strokeLinecap="round" />
     </svg>
-  )
+  );
 }

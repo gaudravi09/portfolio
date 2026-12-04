@@ -1,4 +1,4 @@
-import { IconBase, type IconProps } from "./icon-base"
+import { IconBase, type IconProps } from './icon-base';
 
 export function LinkedinIcon(props: IconProps) {
   return (
@@ -7,5 +7,5 @@ export function LinkedinIcon(props: IconProps) {
       <path d="M5.2 7.2v3.8M7.8 11V7.2m0 1.6c0-1.4 3-2.2 3 .2V11" />
       <circle cx="5.2" cy="5.1" r=".5" fill="currentColor" />
     </IconBase>
-  )
+  );
 }

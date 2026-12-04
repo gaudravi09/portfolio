@@ -22,15 +22,15 @@ npm run dev
 
 Then open http://localhost:3000.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Builds the site for production |
-| `npm start` | Serves the production build |
-| `npm run lint` | Runs ESLint |
-| `npm run format` | Formats every file with Prettier |
+| Command                | What it does                                                 |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run dev`          | Starts the development server                                |
+| `npm run build`        | Builds the site for production                               |
+| `npm start`            | Serves the production build                                  |
+| `npm run lint`         | Runs ESLint                                                  |
+| `npm run format`       | Formats every file with Prettier                             |
 | `npm run format:check` | Lists the files Prettier would change, without changing them |
-| `npm run typecheck` | Runs the TypeScript compiler without emitting files |
+| `npm run typecheck`    | Runs the TypeScript compiler without emitting files          |
 
 ## Project structure
 

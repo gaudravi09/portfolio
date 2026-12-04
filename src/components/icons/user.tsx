@@ -1,4 +1,4 @@
-import { IconBase, type IconProps } from "./icon-base"
+import { IconBase, type IconProps } from './icon-base';
 
 export function UserIcon(props: IconProps) {
   return (
@@ -7,5 +7,5 @@ export function UserIcon(props: IconProps) {
       <circle cx="12" cy="9.6" r="3.4" />
       <path d="M5.6 18.8c1.4-2.8 3.8-4.2 6.4-4.2s5 1.4 6.4 4.2" />
     </IconBase>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 // The portfolio page: a quiet paper page with a sticky profile sidebar and a
 // reading column of Hero, About, Experience, Projects, Education, Skills and
@@ -9,47 +9,47 @@
 //
 // Adapted from sidebar-portfolio-template by Kedhareswer Naidu
 // (https://kedhar.pages.dev), MIT licensed.
-import * as React from "react"
-import { useLater } from "@/hooks/use-later"
-import { useReducedMotion } from "@/hooks/use-reduced-motion"
-import { useScrollSpy } from "@/hooks/use-scroll-spy"
-import { useToast } from "@/hooks/use-toast"
-import { sameSkill } from "@/lib/skills"
-import type { Resume } from "@/types/resume"
-import { ContactDialog } from "./contact-dialog"
-import { SectionNav, type NavItem } from "./section-nav"
-import { About } from "./sections/about"
-import { Contact } from "./sections/contact"
-import { Education } from "./sections/education"
-import { Experience } from "./sections/experience"
-import { Hero } from "./sections/hero"
-import { Projects } from "./sections/projects"
-import { Skills } from "./sections/skills"
-import { Sidebar } from "./sidebar"
-import { Toast } from "./toast"
-import "./portfolio.css"
+import * as React from 'react';
+import { useLater } from '@/hooks/use-later';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useScrollSpy } from '@/hooks/use-scroll-spy';
+import { useToast } from '@/hooks/use-toast';
+import { sameSkill } from '@/lib/skills';
+import type { Resume } from '@/types/resume';
+import { ContactDialog } from './contact-dialog';
+import { SectionNav, type NavItem } from './section-nav';
+import { About } from './sections/about';
+import { Contact } from './sections/contact';
+import { Education } from './sections/education';
+import { Experience } from './sections/experience';
+import { Hero } from './sections/hero';
+import { Projects } from './sections/projects';
+import { Skills } from './sections/skills';
+import { Sidebar } from './sidebar';
+import { Toast } from './toast';
+import './portfolio.css';
 
 /** The sections the nav links to. Each key is also that section's element id. */
-type SectionKey = "about" | "experience" | "projects" | "education" | "skills"
+type SectionKey = 'about' | 'experience' | 'projects' | 'education' | 'skills';
 
 const SECTIONS: NavItem<SectionKey>[] = [
-  { key: "about", label: "About" },
-  { key: "experience", label: "Experience" },
-  { key: "projects", label: "Projects" },
-  { key: "education", label: "Education" },
-  { key: "skills", label: "Skills" },
-]
+  { key: 'about', label: 'About' },
+  { key: 'experience', label: 'Experience' },
+  { key: 'projects', label: 'Projects' },
+  { key: 'education', label: 'Education' },
+  { key: 'skills', label: 'Skills' }
+];
 
 export default function Portfolio(resume: Resume) {
-  const { email, about, keySkills, experience, projects, education, skills } = resume
+  const { email, about, keySkills, experience, projects, education, skills } = resume;
 
-  const scrollRef = React.useRef<HTMLDivElement | null>(null)
-  const openerRef = React.useRef<HTMLElement | null>(null)
-  const reduced = useReducedMotion()
-  const later = useLater()
-  const { toast, say } = useToast()
-  const [focusSkill, setFocusSkill] = React.useState<string | null>(null)
-  const [dialogOpen, setDialogOpen] = React.useState(false)
+  const scrollRef = React.useRef<HTMLDivElement | null>(null);
+  const openerRef = React.useRef<HTMLElement | null>(null);
+  const reduced = useReducedMotion();
+  const later = useLater();
+  const { toast, say } = useToast();
+  const [focusSkill, setFocusSkill] = React.useState<string | null>(null);
+  const [dialogOpen, setDialogOpen] = React.useState(false);
 
   // A section with nothing to show is left out of the page and of the nav.
   const shown: Record<SectionKey, boolean> = {
@@ -57,57 +57,57 @@ export default function Portfolio(resume: Resume) {
     experience: experience.length > 0,
     projects: projects.length > 0,
     education: education.length > 0,
-    skills: skills.length > 0,
-  }
-  const navItems = SECTIONS.filter((s) => shown[s.key])
+    skills: skills.length > 0
+  };
+  const navItems = SECTIONS.filter((s) => shown[s.key]);
   const { active, stuck } = useScrollSpy(
     scrollRef,
-    navItems.map((s) => s.key),
-  )
+    navItems.map((s) => s.key)
+  );
 
   // The page scrolls inside its own container, so these scroll that, not the window.
   const scrollTo = (top: number) => {
-    scrollRef.current?.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" })
-  }
+    scrollRef.current?.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+  };
   const goToSection = (key: SectionKey) => {
-    const sc = scrollRef.current
-    const el = document.getElementById(key)
-    if (!sc || !el) return
+    const sc = scrollRef.current;
+    const el = document.getElementById(key);
+    if (!sc || !el) return;
     // 56px leaves the heading clear of the sticky nav
-    scrollTo(el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 56)
-  }
+    scrollTo(el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 56);
+  };
 
   // Picking the highlighted skill again clears it.
   const pickSkill = (skill: string, jump: boolean) => {
-    const next = focusSkill && sameSkill(focusSkill, skill) ? null : skill
-    setFocusSkill(next)
-    if (next && jump) later(() => goToSection("experience"), 60)
-  }
+    const next = focusSkill && sameSkill(focusSkill, skill) ? null : skill;
+    setFocusSkill(next);
+    if (next && jump) later(() => goToSection('experience'), 60);
+  };
 
   const copyEmail = () => {
-    const copied = () => say("Copied " + email)
+    const copied = () => say('Copied ' + email);
     // without clipboard access, at least show the address
-    const failed = () => say(email)
+    const failed = () => say(email);
     try {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(email).then(copied, failed)
-      else failed()
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(email).then(copied, failed);
+      else failed();
     } catch {
-      failed()
+      failed();
     }
-  }
+  };
 
   // The contact sheet hands focus back to whichever button opened it.
   const openDialog = (e: React.MouseEvent<HTMLElement>) => {
-    openerRef.current = e.currentTarget
-    setDialogOpen(true)
-  }
+    openerRef.current = e.currentTarget;
+    setDialogOpen(true);
+  };
   const closeDialog = React.useCallback(() => {
-    setDialogOpen(false)
-    openerRef.current?.focus()
-  }, [])
+    setDialogOpen(false);
+    openerRef.current?.focus();
+  }, []);
 
   return (
-    <div className="spt-root" data-motion={reduced === false ? "on" : "off"}>
+    <div className="spt-root" data-motion={reduced === false ? 'on' : 'off'}>
       <div className="spt-scroll" ref={scrollRef} aria-hidden={dialogOpen || undefined}>
         <div className="spt-grid">
           <Sidebar
@@ -132,7 +132,7 @@ export default function Portfolio(resume: Resume) {
                 tagline={resume.tagline}
                 quips={resume.heroQuips}
                 companies={experience}
-                onViewExperience={() => goToSection("experience")}
+                onViewExperience={() => goToSection('experience')}
               />
               {shown.about && (
                 <About id="about" paragraphs={about} keySkills={keySkills} experience={experience} focusSkill={focusSkill} onPickSkill={pickSkill} />
@@ -168,5 +168,5 @@ export default function Portfolio(resume: Resume) {
       {dialogOpen && <ContactDialog email={email} onClose={closeDialog} onCopyEmail={copyEmail} />}
       <Toast toast={toast} />
     </div>
-  )
+  );
 }

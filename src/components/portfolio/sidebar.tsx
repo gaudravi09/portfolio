@@ -1,12 +1,12 @@
-import Image from "next/image"
-import { Icon } from "@/components/icons"
-import type { Resume } from "@/types/resume"
-import { Portrait } from "./graphics/portrait"
-import { Signature } from "./graphics/signature"
+import Image from 'next/image';
+import { Icon } from '@/components/icons';
+import type { Resume } from '@/types/resume';
+import { Portrait } from './graphics/portrait';
+import { Signature } from './graphics/signature';
 
-type SidebarProps = Pick<Resume, "name" | "role" | "bio" | "avatarSrc" | "signature" | "details" | "socials" | "email" | "cvUrl"> & {
-  onCopyEmail: () => void
-}
+type SidebarProps = Pick<Resume, 'name' | 'role' | 'bio' | 'avatarSrc' | 'signature' | 'details' | 'socials' | 'email' | 'cvUrl'> & {
+  onCopyEmail: () => void;
+};
 
 /** The profile card: sticky beside the page when it is wide, stacked on top when it is narrow. */
 export function Sidebar({ name, role, bio, avatarSrc, signature, details, socials, email, cvUrl, onCopyEmail }: SidebarProps) {
@@ -49,11 +49,11 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
             <Icon name="download" className="spt-dl" />
             Download CV
           </a>
-          <button type="button" className="spt-btn spt-btn-soft" onClick={onCopyEmail} aria-label={"Copy " + email} title={"Copy " + email}>
+          <button type="button" className="spt-btn spt-btn-soft" onClick={onCopyEmail} aria-label={'Copy ' + email} title={'Copy ' + email}>
             <Icon name="mail" />
           </button>
         </div>
       </div>
     </aside>
-  )
+  );
 }

@@ -1,21 +1,21 @@
-import * as React from "react"
-import { Icon } from "@/components/icons"
-import type { School } from "@/types/resume"
-import { LogoTile } from "../graphics/logo-tile"
-import { DateRange } from "./date-range"
-import { Section } from "./section"
+import * as React from 'react';
+import { Icon } from '@/components/icons';
+import type { School } from '@/types/resume';
+import { LogoTile } from '../graphics/logo-tile';
+import { DateRange } from './date-range';
+import { Section } from './section';
 
 export function Education({ id, education }: { id: string; education: School[] }) {
-  const foldId = React.useId()
+  const foldId = React.useId();
   // one school's notes are open at a time
-  const [open, setOpen] = React.useState<number | null>(null)
+  const [open, setOpen] = React.useState<number | null>(null);
 
   return (
     <Section id={id} title="Education">
       <ul className="spt-cards">
         {education.map((school, i) => {
-          const isOpen = open === i
-          const fold = foldId + "-" + i
+          const isOpen = open === i;
+          const fold = foldId + '-' + i;
           return (
             <li key={i} className="spt-card">
               <LogoTile logo={school.logo} name={school.school} />
@@ -30,7 +30,7 @@ export function Education({ id, education }: { id: string; education: School[] }
                 {school.summary && <p className="spt-p">{school.summary}</p>}
                 {school.notes && school.notes.length > 0 && (
                   <>
-                    <div className="spt-fold" id={fold} data-open={isOpen ? "" : undefined}>
+                    <div className="spt-fold" id={fold} data-open={isOpen ? '' : undefined}>
                       <div>
                         <ul className="spt-bul">
                           {school.notes.map((note, ni) => (
@@ -40,16 +40,16 @@ export function Education({ id, education }: { id: string; education: School[] }
                       </div>
                     </div>
                     <button type="button" className="spt-more" aria-expanded={isOpen} aria-controls={fold} onClick={() => setOpen(isOpen ? null : i)}>
-                      {isOpen ? "Less" : "Highlights"}
+                      {isOpen ? 'Less' : 'Highlights'}
                       <Icon name="chevron-down" size={9} />
                     </button>
                   </>
                 )}
               </div>
             </li>
-          )
+          );
         })}
       </ul>
     </Section>
-  )
+  );
 }

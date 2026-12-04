@@ -1,18 +1,18 @@
-import { countRolesUsing, sameSkill } from "@/lib/skills"
-import type { Company } from "@/types/resume"
-import { Section } from "./section"
+import { countRolesUsing, sameSkill } from '@/lib/skills';
+import type { Company } from '@/types/resume';
+import { Section } from './section';
 
 type AboutProps = {
-  id: string
-  paragraphs: string[]
-  keySkills: string[]
+  id: string;
+  paragraphs: string[];
+  keySkills: string[];
   /** Counted to show how many roles are behind each key skill. */
-  experience: Company[]
+  experience: Company[];
   /** The skill the timeline is highlighting, if any. */
-  focusSkill: string | null
+  focusSkill: string | null;
   /** `jump` asks the page to scroll to the timeline as well. */
-  onPickSkill: (skill: string, jump: boolean) => void
-}
+  onPickSkill: (skill: string, jump: boolean) => void;
+};
 
 export function About({ id, paragraphs, keySkills, experience, focusSkill, onPickSkill }: AboutProps) {
   return (
@@ -27,8 +27,8 @@ export function About({ id, paragraphs, keySkills, experience, focusSkill, onPic
           <p className="spt-label">Key skills:</p>
           <ul className="spt-chips">
             {keySkills.map((skill) => {
-              const roles = countRolesUsing(experience, skill)
-              const on = !!focusSkill && sameSkill(focusSkill, skill)
+              const roles = countRolesUsing(experience, skill);
+              const on = !!focusSkill && sameSkill(focusSkill, skill);
               return (
                 <li key={skill}>
                   <button
@@ -36,17 +36,17 @@ export function About({ id, paragraphs, keySkills, experience, focusSkill, onPic
                     className="spt-chip"
                     aria-pressed={on}
                     onClick={() => onPickSkill(skill, roles > 0)}
-                    title={roles ? "Show the " + roles + (roles === 1 ? " role" : " roles") + " that used this" : undefined}
+                    title={roles ? 'Show the ' + roles + (roles === 1 ? ' role' : ' roles') + ' that used this' : undefined}
                   >
                     {skill}
                     {on && roles > 0 && <i>{roles}</i>}
                   </button>
                 </li>
-              )
+              );
             })}
           </ul>
         </>
       )}
     </Section>
-  )
+  );
 }

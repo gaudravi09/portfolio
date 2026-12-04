@@ -1,42 +1,45 @@
-import * as React from "react"
-import { Icon } from "@/components/icons"
-import { useLater } from "@/hooks/use-later"
+import * as React from 'react';
+import { Icon } from '@/components/icons';
+import { useLater } from '@/hooks/use-later';
 
 type ContactDialogProps = {
-  email: string
-  onClose: () => void
-  onCopyEmail: () => void
-}
+  email: string;
+  onClose: () => void;
+  onCopyEmail: () => void;
+};
 
 /** A small compose sheet that builds a mailto: draft. Escape or a click outside closes it. */
 export function ContactDialog({ email, onClose, onCopyEmail }: ContactDialogProps) {
-  const titleId = React.useId()
-  const firstFieldRef = React.useRef<HTMLInputElement | null>(null)
-  const later = useLater()
-  const [draft, setDraft] = React.useState({ from: "", message: "" })
+  const titleId = React.useId();
+  const firstFieldRef = React.useRef<HTMLInputElement | null>(null);
+  const later = useLater();
+  const [draft, setDraft] = React.useState({ from: '', message: '' });
 
   React.useEffect(() => {
-    firstFieldRef.current?.focus()
-  }, [])
+    firstFieldRef.current?.focus();
+  }, []);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [onClose])
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const mailto =
-    "mailto:" + email +
-    "?subject=" + encodeURIComponent("Hello from " + (draft.from.trim() || "your portfolio")) +
-    "&body=" + encodeURIComponent(draft.message)
+    'mailto:' +
+    email +
+    '?subject=' +
+    encodeURIComponent('Hello from ' + (draft.from.trim() || 'your portfolio')) +
+    '&body=' +
+    encodeURIComponent(draft.message);
 
   return (
     <div
       className="spt-overlay"
       onPointerDown={(e) => {
-        if (e.target === e.currentTarget) onClose()
+        if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="spt-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId}>
@@ -45,7 +48,7 @@ export function ContactDialog({ email, onClose, onCopyEmail }: ContactDialogProp
             <h2 id={titleId} className="spt-serif">
               Say hello
             </h2>
-            <p className="spt-p" style={{ margin: "4px 0 0" }}>
+            <p className="spt-p" style={{ margin: '4px 0 0' }}>
               This opens a draft to {email} in your mail app.
             </p>
           </div>
@@ -59,7 +62,12 @@ export function ContactDialog({ email, onClose, onCopyEmail }: ContactDialogProp
         </label>
         <label className="spt-field">
           Message
-          <textarea rows={4} value={draft.message} onChange={(e) => setDraft({ ...draft, message: e.target.value })} placeholder="Hi! We're building…" />
+          <textarea
+            rows={4}
+            value={draft.message}
+            onChange={(e) => setDraft({ ...draft, message: e.target.value })}
+            placeholder="Hi! We're building…"
+          />
         </label>
         <div className="spt-dialog-actions">
           <button type="button" className="spt-btn spt-btn-soft" onClick={onCopyEmail}>
@@ -72,5 +80,5 @@ export function ContactDialog({ email, onClose, onCopyEmail }: ContactDialogProp
         </div>
       </div>
     </div>
-  )
+  );
 }

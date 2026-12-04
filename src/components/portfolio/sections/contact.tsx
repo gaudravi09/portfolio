@@ -1,26 +1,26 @@
-import type * as React from "react"
-import { Icon } from "@/components/icons"
-import { useNow } from "@/hooks/use-now"
-import { localTime } from "@/lib/dates"
-import { Section } from "./section"
+import type * as React from 'react';
+import { Icon } from '@/components/icons';
+import { useNow } from '@/hooks/use-now';
+import { localTime } from '@/lib/dates';
+import { Section } from './section';
 
 type ContactProps = {
-  id: string
-  title: string
-  text: string
-  email: string
+  id: string;
+  title: string;
+  text: string;
+  email: string;
   /** For the copyright line. */
-  name: string
-  city: string
-  timeZone: string
-  onCopyEmail: () => void
-  onContact: (e: React.MouseEvent<HTMLElement>) => void
-}
+  name: string;
+  city: string;
+  timeZone: string;
+  onCopyEmail: () => void;
+  onContact: (e: React.MouseEvent<HTMLElement>) => void;
+};
 
 /** The last section, which also carries the page footer. */
 export function Contact({ id, title, text, email, name, city, timeZone, onCopyEmail, onContact }: ContactProps) {
-  const now = useNow()
-  const clock = now ? localTime(now, timeZone) : ""
+  const now = useNow();
+  const clock = now ? localTime(now, timeZone) : '';
 
   return (
     <Section id={id} title={title} className="spt-contact">
@@ -37,15 +37,15 @@ export function Contact({ id, title, text, email, name, city, timeZone, onCopyEm
       </div>
       <footer className="spt-foot">
         <span>
-          © {now ? now.getFullYear() : ""} {name}
+          © {now ? now.getFullYear() : ''} {name}
         </span>
         {clock && (
           <span>
-            {city ? city + " · " : ""}
+            {city ? city + ' · ' : ''}
             {clock} local time
           </span>
         )}
       </footer>
     </Section>
-  )
+  );
 }
