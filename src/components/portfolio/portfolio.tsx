@@ -23,237 +23,14 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { spanLabel } from "@/lib/dates"
 import { signatureOf } from "@/lib/signature"
 import { countRolesUsing, roleUses, sameSkill } from "@/lib/skills"
-import type { DetailIconName, GlyphName, Logo, Resume, SocialIconName } from "@/types/resume"
+import type { Resume } from "@/types/resume"
+import { HeroArt } from "./graphics/hero-art"
+import { DetailIcon, DownloadIcon, SocialIcon } from "./graphics/icons"
+import { LogoTile } from "./graphics/logo-tile"
+import { Portrait } from "./graphics/portrait"
 import "./portfolio.css"
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
-
-/* ---------- drawings ---------- */
-
-function DetailIcon({ icon }: { icon: DetailIconName }) {
-  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.2, strokeLinecap: "round", strokeLinejoin: "round" } as const
-  return (
-    <svg className="spt-ico" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-      {icon === "pin" && (
-        <g {...p}>
-          <path d="M7 12.6s4.4-3.8 4.4-7a4.4 4.4 0 0 0-8.8 0c0 3.2 4.4 7 4.4 7Z" />
-          <circle cx="7" cy="5.6" r="1.5" />
-        </g>
-      )}
-      {icon === "briefcase" && (
-        <g {...p}>
-          <rect x="1.8" y="4.3" width="10.4" height="7.6" rx="1.5" />
-          <path d="M5 4.3V3a.8.8 0 0 1 .8-.8h2.4A.8.8 0 0 1 9 3v1.3M1.8 7.8h10.4" />
-        </g>
-      )}
-      {icon === "spark" && <path d="M7 1.5c.5 3 2 4.5 5.5 5.5C9 8 7.5 9.5 7 12.5 6.5 9.5 5 8 1.5 7 5 6 6.5 4.5 7 1.5Z" {...p} />}
-    </svg>
-  )
-}
-
-function SocialIcon({ icon }: { icon: SocialIconName }) {
-  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.25, strokeLinecap: "round", strokeLinejoin: "round" } as const
-  switch (icon) {
-    case "linkedin":
-      return (
-        <g {...p}>
-          <rect x="2" y="2" width="12" height="12" rx="2.4" />
-          <path d="M5.2 7.2v3.8M7.8 11V7.2m0 1.6c0-1.4 3-2.2 3 .2V11" />
-          <circle cx="5.2" cy="5.1" r=".5" fill="currentColor" />
-        </g>
-      )
-    case "github":
-      return (
-        <g {...p}>
-          <path d="M6 13.6c-3.2-.9-4-3.2-4-5.4C2 4.8 4.7 2.4 8 2.4s6 2.4 6 5.8c0 2.2-.8 4.5-4 5.4" />
-          <path d="M6 13.6v-2c0-.8.3-1.3.8-1.6-2-.2-3-1-3-3 0-.6.2-1.1.6-1.6l-.1-1.5 1.4.6a5.6 5.6 0 0 1 2.6 0l1.4-.6-.1 1.5c.4.5.6 1 .6 1.6 0 2-1 2.8-3 3 .5.3.8.8.8 1.6v2" />
-        </g>
-      )
-    case "stackoverflow":
-      return (
-        <g {...p}>
-          <path d="M3.2 9.8v3.8h8.2V9.8" />
-          <path d="M5.4 11.5h3.8M5.6 9.3l3.7.6M6.4 7.1l3.4 1.6M7.9 5.1l2.8 2.5M9.9 3.7l1.9 3.2" />
-        </g>
-      )
-    case "mail":
-      return (
-        <g {...p}>
-          <rect x="1.8" y="3.4" width="12.4" height="9.2" rx="1.6" />
-          <path d="m2.4 4.4 5.6 4.2 5.6-4.2" />
-        </g>
-      )
-  }
-}
-
-function Glyph({ glyph }: { glyph: GlyphName }) {
-  const s = { fill: "none", stroke: "#fff", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
-  switch (glyph) {
-    case "cap":
-      return (
-        <g {...s}>
-          <path d="M1.8 8 10 4l8.2 4L10 12Z" fill="#fff" />
-          <path d="M5.4 9.9v3.6c2.6 2 6.6 2 9.2 0V9.9M18.2 8v4.4" />
-        </g>
-      )
-    case "cube":
-      return <path d="M10 3 16.5 6.6v6.8L10 17l-6.5-3.6V6.6ZM3.5 6.6 10 10.2l6.5-3.6M10 10.2V17" {...s} />
-  }
-}
-
-function LogoTile({ logo, name, size = 22, round = false }: { logo?: Logo; name: string; size?: number; round?: boolean }) {
-  const color = logo?.color ?? "#6b6b6b"
-  const text = logo?.text ?? (logo?.glyph ? "" : name.trim().charAt(0).toUpperCase())
-  return (
-    <span className={"spt-logo" + (round ? " is-round" : "")} style={{ width: size, height: size, background: color, color }} aria-hidden="true">
-      {text ? (
-        <b>{text}</b>
-      ) : (
-        <svg viewBox="0 0 20 20" width={size * 0.66} height={size * 0.66}>
-          <Glyph glyph={logo?.glyph ?? "cube"} />
-        </svg>
-      )}
-    </span>
-  )
-}
-
-// The portrait drawn when there is no photo: shoulders, a face that blinks, curls.
-function Portrait({ uid }: { uid: string }) {
-  const g = uid + "-bd"
-  const skin = "#c68e6e"
-  const hair = "#231812"
-  const shirt = "#ebe6dc"
-  const backdrop = "#cfc0a6"
-  return (
-    <svg className="spt-portrait" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
-      <defs>
-        <radialGradient id={g} cx="0.35" cy="0.3" r="0.9">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="88" height="88" fill={backdrop} />
-      <rect width="88" height="88" fill={"url(#" + g + ")"} />
-      <path d="M6 88c2-17 17-26 38-26s36 9 38 26Z" fill={shirt} />
-      <path d="M35 50v12c4 5 14 5 18 0V50Z" fill={skin} />
-      <path d="M35 57c4 3 14 3 18 0v5c-4 5-14 5-18 0Z" fill="#000" opacity="0.14" />
-      <path d="M33 62.5 44 73l11-10.5" fill="none" stroke="#000" strokeOpacity="0.12" strokeWidth="1.4" />
-      <ellipse cx="29.5" cy="41" rx="3" ry="4.6" fill={skin} />
-      <ellipse cx="58.5" cy="41" rx="3" ry="4.6" fill={skin} />
-      <ellipse cx="44" cy="39" rx="14.6" ry="17.6" fill={skin} />
-      <path d="M31 44c1 9 6 13.6 13 13.6S56 53 57 44c-2 5-6 7.6-13 7.6S33 49 31 44Z" fill="#000" opacity="0.1" />
-      <g fill={hair}>
-        <path d="M28.4 38c-2.4-14 5.4-21 15.6-21s18 7 15.6 21c-1.2-5.6-3.4-8.6-6.6-9.6-5 2-12.4 2-18 0-3.4 1.2-5.4 4.2-6.6 9.6Z" />
-        <circle cx="33" cy="23.6" r="4.6" />
-        <circle cx="39.6" cy="19.8" r="5" />
-        <circle cx="47" cy="19" r="5" />
-        <circle cx="53.8" cy="22.4" r="4.6" />
-        <circle cx="57.4" cy="28.2" r="3.6" />
-        <circle cx="30" cy="29.4" r="3.4" />
-      </g>
-      <g fill="none" stroke={hair} strokeWidth="1.5" strokeLinecap="round">
-        <path d="M34.6 35.4c1.8-1 3.8-1 5.4-.2M48 35.2c1.6-.8 3.6-.8 5.4.2" />
-      </g>
-      <g className="spt-blink">
-        <ellipse cx="37.6" cy="40.4" rx="1.5" ry="1.7" fill="#1e1510" />
-        <ellipse cx="50.4" cy="40.4" rx="1.5" ry="1.7" fill="#1e1510" />
-      </g>
-      <path d="M44.4 41.4c-.8 3.2-1.8 5-.2 6" fill="none" stroke="#000" strokeOpacity="0.28" strokeWidth="1.1" strokeLinecap="round" />
-      <path d="M39.4 51c3 2.2 7 2.2 9.8 0" fill="none" stroke="#7a3a2c" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-// The hero drawing: a developer on the floor with a laptop, two orbits and
-// the little things that float around a working day. The orbiting dots are
-// moved by the component's animation frame; the icons bob in CSS.
-const ORBITS = [
-  { rx: 96, ry: 30, rot: -16 },
-  { rx: 74, ry: 40, rot: 24 },
-]
-const CX = 120
-const CY = 84
-
-function orbitPoint(o: { rx: number; ry: number; rot: number }, t: number): [number, number] {
-  const a = (o.rot * Math.PI) / 180
-  const x = o.rx * Math.cos(t)
-  const y = o.ry * Math.sin(t)
-  return [CX + x * Math.cos(a) - y * Math.sin(a), CY + x * Math.sin(a) + y * Math.cos(a)]
-}
-
-function HeroArt({ dotRefs }: { dotRefs: React.MutableRefObject<(SVGCircleElement | null)[]> }) {
-  const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
-  const body = { style: { fill: "var(--spt-paper)" }, stroke: "currentColor", strokeWidth: 1.6, strokeLinejoin: "round" } as const
-  const icon = (x: number, y: number, depth: number, delay: number, children: React.ReactNode) => (
-    <g style={{ transform: "translate(calc(var(--spt-px) * " + depth + "px), calc(var(--spt-py) * " + depth + "px))" }}>
-      <g className="spt-bob" style={{ animationDelay: delay + "s" }}>
-        <g transform={"translate(" + x + " " + y + ")"}>{children}</g>
-      </g>
-    </g>
-  )
-  const start = ORBITS.map((o, i) => orbitPoint(o, i * 2.4 + 0.6))
-  return (
-    <svg className="spt-art" viewBox="0 0 240 160" width="240" height="160" aria-hidden="true">
-      {ORBITS.map((o, i) => (
-        <ellipse key={i} cx={CX} cy={CY} rx={o.rx} ry={o.ry} transform={"rotate(" + o.rot + " " + CX + " " + CY + ")"} {...line} strokeWidth={1.1} opacity={0.75} />
-      ))}
-
-      {/* the developer */}
-      <g className="spt-dev">
-        <path d="M86 118c2-11 21-14 34-9 13-5 32-2 34 9-3 9-22 10-34 3-12 7-31 6-34-3Z" {...body} />
-        <path d="M101 88c0-14 7-20 19-20s19 6 19 20v16h-38Z" {...body} />
-        <path d="M117 60v8h6v-8" {...line} />
-        <g className="spt-head">
-          <circle cx="120" cy="48" r="13" {...body} />
-          <path d="M107.4 46c-1.4-11 6-16 12.6-16 8 0 14 5.6 12.4 16-2-5-5.6-7.6-12.2-7.6-6 0-10.6 2.4-12.8 7.6Z" fill="currentColor" />
-          <path d="M115 52.2h.01M125 52.2h.01" {...line} strokeWidth={2.4} />
-          <path d="M116.6 56.4c2 1.4 4.8 1.4 6.8 0" {...line} strokeWidth={1.3} />
-        </g>
-        <path d="M103 76c-7 7-7 17 0 26M137 76c7 7 7 17 0 26" {...line} />
-        <rect x="99" y="82" width="42" height="26" rx="2.5" fill="currentColor" />
-        <circle cx="120" cy="95" r="3" style={{ fill: "var(--spt-paper)" }} className="spt-led" />
-        <path d="M92 108h56l4 4H88Z" fill="currentColor" />
-      </g>
-
-      {/* what floats around: mail, chat, code, heart, star */}
-      {icon(44, 34, 6, 0, (
-        <g>
-          <rect x="0" y="0" width="20" height="14" rx="2.4" {...body} />
-          <path d="m1.2 1.8 8.8 6.4 8.8-6.4" {...line} strokeWidth={1.3} />
-        </g>
-      ))}
-      {icon(176, 26, 9, 0.8, (
-        <g>
-          <path d="M3 0h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 4v-4H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" {...body} />
-          <path d="M6.6 7h.01M11 7h.01M15.4 7h.01" {...line} strokeWidth={2.2} />
-        </g>
-      ))}
-      {icon(186, 104, 5, 1.6, (
-        <g>
-          <rect x="0" y="0" width="24" height="17" rx="3" {...body} />
-          <path d="m9 5.4-3.2 3.1L9 11.6M15 5.4l3.2 3.1-3.2 3.1M13 4.6l-2 7.8" {...line} strokeWidth={1.3} />
-        </g>
-      ))}
-      {icon(30, 98, 8, 2.3, <path d="M9 15.4C3.4 11.6 0 8.6 0 5a4.6 4.6 0 0 1 9-1.4A4.6 4.6 0 0 1 18 5c0 3.6-3.4 6.6-9 10.4Z" fill="currentColor" />)}
-      {icon(150, 8, 4, 1.2, <path d="M6 0c.5 3.2 2.2 5 6 6-3.8 1-5.5 2.8-6 6-.5-3.2-2.2-5-6-6 3.8-1 5.5-2.8 6-6Z" fill="currentColor" />)}
-      {icon(70, 132, 7, 3, <path d="M5 0c.4 2.6 1.8 4 5 5-3.2 1-4.6 2.4-5 5-.4-2.6-1.8-4-5-5 3.2-1 4.6-2.4 5-5Z" fill="currentColor" opacity={0.7} />)}
-
-      {/* orbiting dots, placed by the animation frame */}
-      {start.map((p, i) => (
-        <circle
-          key={i}
-          ref={(el) => {
-            dotRefs.current[i] = el
-          }}
-          cx={p[0]}
-          cy={p[1]}
-          r={i ? 2.6 : 3.4}
-          fill="currentColor"
-        />
-      ))}
-    </svg>
-  )
-}
 
 /* ---------- component ---------- */
 
@@ -289,7 +66,6 @@ export default function Portfolio({
   const scrollRef = React.useRef(null as HTMLDivElement | null)
   const linksRef = React.useRef(null as HTMLUListElement | null)
   const artRef = React.useRef(null as HTMLDivElement | null)
-  const dotRefs = React.useRef<(SVGCircleElement | null)[]>([])
   const openerRef = React.useRef(null as HTMLElement | null)
   const firstFieldRef = React.useRef(null as HTMLInputElement | null)
   const boost = React.useRef(0)
@@ -394,33 +170,6 @@ export default function Portfolio({
     sc.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [reduced, sections.length])
-
-  /* orbiting dots */
-  React.useEffect(() => {
-    if (reduced !== false) return
-    let raf = 0
-    let last = performance.now()
-    const t = ORBITS.map((_, i) => i * 2.4 + 0.6)
-    const loop = (ts: number) => {
-      const dt = Math.min(64, ts - last) / 1000
-      last = ts
-      boost.current *= 0.96
-      ORBITS.forEach((o, i) => {
-        t[i] += dt * (i ? -0.5 : 0.36) * (1 + boost.current)
-        const [x, y] = orbitPoint(o, t[i])
-        const dot = dotRefs.current[i]
-        if (dot) {
-          dot.setAttribute("cx", x.toFixed(2))
-          dot.setAttribute("cy", y.toFixed(2))
-          // behind the developer on the far side of the orbit
-          dot.style.opacity = Math.sin(t[i]) < -0.2 && Math.abs(x - CX) < 30 ? "0" : "1"
-        }
-      })
-      raf = requestAnimationFrame(loop)
-    }
-    raf = requestAnimationFrame(loop)
-    return () => cancelAnimationFrame(raf)
-  }, [reduced])
 
   /* dialog: focus in, Escape out, focus back */
   React.useEffect(() => {
@@ -531,7 +280,7 @@ export default function Portfolio({
                 {avatarSrc ? (
                   <Image src={avatarSrc} alt={name} width={76} height={76} />
                 ) : (
-                  <Portrait uid={uid} />
+                  <Portrait />
                 )}
               </div>
               <div>
@@ -660,7 +409,7 @@ export default function Portfolio({
                   onPointerMove={onArtMove}
                   onPointerLeave={onArtLeave}
                 >
-                  <HeroArt dotRefs={dotRefs} />
+                  <HeroArt animate={reduced === false} boostRef={boost} />
                   {quips.map((q) => (
                     <span key={q.id} className="spt-quip" aria-hidden="true">
                       {q.text}
@@ -1030,13 +779,5 @@ export default function Portfolio({
         </div>
       )}
     </div>
-  )
-}
-
-function DownloadIcon() {
-  return (
-    <svg className="spt-dl" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 2v7M4 6.4 7 9.4l3-3M2.4 11.8h9.2" />
-    </svg>
   )
 }
