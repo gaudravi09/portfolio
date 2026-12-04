@@ -1,10 +1,12 @@
 import type { Resume } from "@/types/resume"
+import { signature } from "./signature"
 
 // Everything the page says, in one place. Edit this file to update the site.
 export const resume: Resume = {
   name: "Ravi Gaud",
   role: "Full Stack Developer & Team Lead",
   bio: "4+ years building web, mobile, and AI applications. Grew from intern to team lead at DI Solutions.",
+  signature,
   details: [
     { icon: "pin", label: "Surat, Gujarat, India" },
     { icon: "briefcase", label: "4+ years experience" },

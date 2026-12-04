@@ -41,12 +41,31 @@ export type School = {
 export type SkillGroup = { name: string; items: string[] }
 
 /** Everything the portfolio page shows. The content itself is in src/data/resume.ts. */
+/** One pen stroke of the signature. */
+export interface SignatureStroke {
+  /** SVG path data along the centre of the stroke, from where the pen lands to where it lifts. */
+  d: string
+  /** Pen thickness, in the drawing's own units. */
+  width: number
+  /** How long the stroke takes to write. */
+  seconds: number
+}
+
+/** A handwritten signature as pen strokes, in the order they are written. */
+export interface SignatureArt {
+  width: number
+  height: number
+  strokes: SignatureStroke[]
+}
+
 export interface Resume {
   name: string
   role: string
   bio: string
   /** A photo in /public, e.g. "/me.jpg". Without one, an illustrated portrait is drawn. */
   avatarSrc?: string
+  /** The signature under the bio. Left out, none is shown. */
+  signature?: SignatureArt
   details: Detail[]
   socials: Social[]
   email: string
