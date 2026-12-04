@@ -1,5 +1,6 @@
-import SidebarPortfolioTemplate from "@/components/ui/sidebar-portfolio-template";
+import SidebarPortfolioTemplate from "@/components/ui/sidebar-portfolio-template"
+import { resume } from "@/data/resume"
 
 export default function Home() {
-  return <SidebarPortfolioTemplate />;
+  return <SidebarPortfolioTemplate {...resume} />
 }
