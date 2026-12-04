@@ -29,8 +29,8 @@ export type SptSocial = { label: string; href: string; icon: SptSocialIcon }
 export type SptLogo = { color: string; glyph?: SptGlyph; text?: string }
 export type SptRole = {
   title: string
-  /** "Full-Time", "Contract"… shown after the company name. */
-  type?: string
+  /** Who the work was for, shown after the company name and linked when there is an `href`. */
+  client?: { name: string; href?: string }
   /** "Jan 2025", "2021" or "Present". */
   start: string
   end: string
@@ -1009,10 +1009,17 @@ export default function SidebarPortfolioTemplate({
                                       <h3 className="spt-serif">{r.title}</h3>
                                       <p className="spt-meta">
                                         {co.company}
-                                        {r.type && (
+                                        {r.client && (
                                           <>
                                             <span aria-hidden="true">•</span>
-                                            {r.type}
+                                            Client:{" "}
+                                            {r.client.href ? (
+                                              <a href={r.client.href} target="_blank" rel="noreferrer">
+                                                {r.client.name}
+                                              </a>
+                                            ) : (
+                                              r.client.name
+                                            )}
                                           </>
                                         )}
                                       </p>

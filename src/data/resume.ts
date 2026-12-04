@@ -50,7 +50,7 @@ export const resume: SidebarPortfolioTemplateProps = {
       roles: [
         {
           title: "Team Lead & Full Stack AI Developer",
-          type: "Client: ByDesign",
+          client: { name: "ByDesign", href: "https://bydesign.io" },
           start: "Mar 2026",
           end: "Present",
           summary:
@@ -79,7 +79,7 @@ export const resume: SidebarPortfolioTemplateProps = {
         },
         {
           title: "Team Lead & Full Stack Developer",
-          type: "Client: GetNetworked",
+          client: { name: "GetNetworked", href: "https://getnetworked.com" },
           start: "May 2025",
           end: "Mar 2026",
           summary:
@@ -108,7 +108,7 @@ export const resume: SidebarPortfolioTemplateProps = {
         },
         {
           title: "Software Developer",
-          type: "Client: Basil POS",
+          client: { name: "Basil POS", href: "https://posbasil.com" },
           start: "Oct 2023",
           end: "May 2025",
           summary:
@@ -124,7 +124,7 @@ export const resume: SidebarPortfolioTemplateProps = {
         },
         {
           title: "Software Developer",
-          type: "Client: Rewaa",
+          client: { name: "Rewaa", href: "https://rewaa.com" },
           start: "Oct 2022",
           end: "Oct 2023",
           summary:
