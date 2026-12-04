@@ -13,7 +13,7 @@ export const resume: SidebarPortfolioTemplateProps = {
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/gaudravi09", icon: "linkedin" },
     { label: "GitHub", href: "https://github.com/gaudravi09", icon: "github" },
-    { label: "Stack Overflow", href: "https://stackoverflow.com/users/gaudravi09", icon: "globe" },
+    { label: "Stack Overflow", href: "https://stackoverflow.com/users/gaudravi09", icon: "stackoverflow" },
   ],
   email: "gaudravi09@gmail.com",
   cvUrl: "/Ravi_Gaud_Resume.pdf",
