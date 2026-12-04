@@ -14,6 +14,7 @@
 // flips the page dark. Everything is drawn here: no fonts, images or packages.
 // Its styles live beside it in sidebar-portfolio-template.css.
 import * as React from "react"
+import Image from "next/image"
 import "./sidebar-portfolio-template.css"
 
 /* ---------- types ---------- */
@@ -67,7 +68,7 @@ export interface SidebarPortfolioTemplateProps {
   name?: string
   role?: string
   bio?: string
-  /** A photo URL. Without one, an illustrated portrait is drawn (see `avatar`). */
+  /** A photo in /public, e.g. "/me.jpg". Without one, an illustrated portrait is drawn (see `avatar`). */
   avatarSrc?: string
   /** Colours of the drawn portrait. */
   avatar?: { skin?: string; hair?: string; shirt?: string; backdrop?: string }
@@ -413,6 +414,33 @@ function buildCv(c: CvInput): string {
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 const levelName = (n: number) => (n >= 90 ? "Expert" : n >= 80 ? "Advanced" : n >= 65 ? "Proficient" : "Familiar")
 const norm = (s: string) => s.trim().toLowerCase()
+
+// #region browser state
+// Both hooks answer null while the page is rendered on the server, so the
+// first client render matches it and the real value arrives right after.
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)"
+
+function onMotionChange(notify: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION)
+  mq.addEventListener("change", notify)
+  return () => mq.removeEventListener("change", notify)
+}
+
+function useReducedMotion(): boolean | null {
+  return React.useSyncExternalStore(onMotionChange, () => window.matchMedia(REDUCED_MOTION).matches, () => null)
+}
+
+function onTick(notify: () => void) {
+  const tick = window.setInterval(notify, 30000)
+  return () => clearInterval(tick)
+}
+
+/** The current time, to the minute. */
+function useNow(): Date | null {
+  const minute = React.useSyncExternalStore(onTick, () => Math.floor(Date.now() / 60000), () => null)
+  return React.useMemo(() => (minute === null ? null : new Date(minute * 60000)), [minute])
+}
+// #endregion browser state
 
 /* ---------- drawings ---------- */
 
@@ -769,8 +797,8 @@ export default function SidebarPortfolioTemplate({
   const timers = React.useRef([] as number[])
 
   const [mode, setMode] = React.useState(theme)
-  const [reduced, setReduced] = React.useState(null as boolean | null)
-  const [now, setNow] = React.useState(null as Date | null)
+  const reduced = useReducedMotion()
+  const now = useNow()
   const [active, setActive] = React.useState(null as Key | null)
   const [stuck, setStuck] = React.useState(false)
   const [pill, setPill] = React.useState(null as { x: number; w: number } | null)
@@ -806,19 +834,10 @@ export default function SidebarPortfolioTemplate({
   const group = skills[Math.min(tab, skills.length)] as SptSkillGroup | undefined
   const shownSkills = tab >= skills.length ? skills.flatMap((g) => g.items) : group?.items ?? []
 
-  /* reduced motion, clock, cleanup */
+  /* pending toasts and quips are dropped when the page goes away */
   React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const sync = () => setReduced(mq.matches)
-    sync()
-    mq.addEventListener("change", sync)
-    setNow(new Date())
-    const tick = window.setInterval(() => setNow(new Date()), 30000)
-    return () => {
-      mq.removeEventListener("change", sync)
-      clearInterval(tick)
-      timers.current.forEach(clearTimeout)
-    }
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
   }, [])
 
   /* scroll spy: the last section whose top has passed under the nav */
@@ -935,7 +954,6 @@ export default function SidebarPortfolioTemplate({
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dialog])
 
   const say = (text: string) => {
@@ -1072,7 +1090,7 @@ export default function SidebarPortfolioTemplate({
             <div className="spt-side-top">
               <div className="spt-avatar">
                 {avatarSrc ? (
-                  <img src={avatarSrc} alt={name} width={76} height={76} style={{ maxWidth: "none" }} />
+                  <Image src={avatarSrc} alt={name} width={76} height={76} />
                 ) : (
                   <Portrait
                     uid={uid}
