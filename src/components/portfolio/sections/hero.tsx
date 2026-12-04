@@ -82,7 +82,7 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
           </span>
         ))}
       </div>
-      <h1 className="spt-h1 spt-serif">{headline}</h1>
+      <h2 className="spt-h1 spt-serif">{headline}</h2>
       <p className="spt-tagline">{tagline}</p>
       {companies.length > 0 && (
         <button type="button" className="spt-cta" onClick={onViewExperience}>

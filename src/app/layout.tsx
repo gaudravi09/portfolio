@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from 'next';
+import { siteUrl } from '@/data/site';
 import './globals.css';
 
 const title = 'Ravi Gaud | Full Stack Developer & Team Lead';
+// Search results cut a description off at about 160 characters.
 const description =
-  'Full Stack Developer and Team Lead with 4+ years of experience building web, mobile, and AI applications with Angular, React, Next.js, Ionic, Node.js, Java Spring Boot, and Anthropic Claude.';
+  'Ravi Gaud is a Full Stack Developer and Team Lead with 4+ years building web, mobile, and AI applications with Angular, React, Next.js, Node.js, and Claude.';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
+  alternates: { canonical: '/' },
   authors: [{ name: 'Ravi Gaud', url: 'https://github.com/gaudravi09' }],
   keywords: [
     'Ravi Gaud',
@@ -22,7 +26,9 @@ export const metadata: Metadata = {
     'Node.js',
     'Spring Boot'
   ],
-  openGraph: { title, description, type: 'profile', firstName: 'Ravi', lastName: 'Gaud' }
+  openGraph: { title, description, url: '/', siteName: 'Ravi Gaud', locale: 'en_IN', type: 'profile', firstName: 'Ravi', lastName: 'Gaud' },
+  twitter: { card: 'summary_large_image', title, description },
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 } }
 };
 
 export const viewport: Viewport = {

@@ -139,7 +139,7 @@ export default function Portfolio(resume: Resume) {
               onContact={openDialog}
             />
 
-            <div className="spt-col">
+            <main className="spt-col">
               <Hero
                 headline={resume.headline}
                 tagline={resume.tagline}
@@ -173,7 +173,7 @@ export default function Portfolio(resume: Resume) {
                 onCopyEmail={copyEmail}
                 onContact={openDialog}
               />
-            </div>
+            </main>
           </div>
         </div>
       </div>

@@ -20,7 +20,7 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
           {avatarSrc ? <Image src={avatarSrc} alt={name} width={76} height={76} /> : <Portrait />}
         </div>
         <div>
-          <h2 className="spt-name spt-serif">{name}</h2>
+          <h1 className="spt-name spt-serif">{name}</h1>
           <p className="spt-role">{role}</p>
         </div>
       </div>

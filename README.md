@@ -42,6 +42,9 @@ public/
 src/
   app/                      Routes and the document
     layout.tsx              Page metadata and the theme script
+    robots.ts, sitemap.ts   /robots.txt and /sitemap.xml
+    llms.txt/route.ts       /llms.txt, the content as Markdown for AI assistants
+    opengraph-image.jpg     The picture shown when the link is shared
     page.tsx                Home page: renders the portfolio with the resume data
     not-found.tsx           404 page
     globals.css             Page background and 404 styles
@@ -63,10 +66,12 @@ src/
                             use one
   data/
     resume.ts               All of the site's content
+    site.ts                 The site's address
     signature.ts            The handwritten signature, as pen strokes
   hooks/                    Scroll spy, reveal on scroll, in view, reduced
                             motion, the clock, toasts and timeouts
-  lib/                      Plain functions: date spans and skill matching
+  lib/                      Plain functions: date spans, skill matching,
+                            structured data and the llms.txt text
   types/
     resume.ts               The shape of the content
 ```
@@ -94,6 +99,19 @@ Edit that file to change the text, roles, projects, skills or links.
   the top of `src/components/portfolio/portfolio.css`. The page background in
   `globals.css` and the theme colours in `layout.tsx` repeat the two paper
   colours, so change them together.
+
+## Search engines and sharing
+
+- The site's address is set once, in `src/data/site.ts` (`https://ravigaud.dev`).
+  The canonical link, sitemap, share preview and structured data all use it,
+  so change it there if the site is hosted somewhere else.
+- `/robots.txt` and `/sitemap.xml` are generated at build time.
+- The page carries schema.org structured data (a profile page about a person),
+  built from `resume.ts`.
+- `/llms.txt` is the resume as Markdown for AI assistants, also built from
+  `resume.ts`, so it never goes out of date.
+- `src/app/opengraph-image.jpg` is the 1200 by 630 picture shown when the link
+  is shared. Replace the file to change it.
 
 ## Features
 
