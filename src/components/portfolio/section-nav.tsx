@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Icon } from "@/components/icons"
 import { ThemeToggle } from "./theme-toggle"
 
 export type NavItem<K extends string> = { key: K; label: string }
@@ -40,11 +41,7 @@ export function SectionNav<K extends string>({ items, active, stuck, onNavigate,
   return (
     <nav className="spt-nav" data-stuck={stuck ? "" : undefined} aria-label="Sections">
       <button type="button" className="spt-mark" aria-label="Back to top" onClick={onTop}>
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.6}>
-          <circle cx="12" cy="12" r="10" />
-          <circle cx="12" cy="9.6" r="3.4" />
-          <path d="M5.6 18.8c1.4-2.8 3.8-4.2 6.4-4.2s5 1.4 6.4 4.2" strokeLinecap="round" />
-        </svg>
+        <Icon name="user" />
       </button>
       <ul className="spt-links" ref={linksRef}>
         <li ref={pillRef} className="spt-pill" aria-hidden="true" />
@@ -66,9 +63,7 @@ export function SectionNav<K extends string>({ items, active, stuck, onNavigate,
       <div className="spt-nav-end">
         <ThemeToggle />
         <button type="button" className="spt-btn spt-btn-dark spt-contact-btn" onClick={onContact} aria-label="Contact Me">
-          <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinejoin="round">
-            <path d="M7 1.6c3 0 5.4 2 5.4 4.6S10 10.8 7 10.8c-.6 0-1.2-.1-1.8-.2L2.4 12l.7-2.4C2.1 8.7 1.6 7.5 1.6 6.2 1.6 3.6 4 1.6 7 1.6Z" />
-          </svg>
+          <Icon name="chat" size={13} />
           <span className="spt-cm-label">Contact Me</span>
         </button>
       </div>

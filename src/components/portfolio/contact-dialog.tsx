@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Icon } from "@/components/icons"
 import { useLater } from "@/hooks/use-later"
 
 type ContactDialogProps = {
@@ -49,9 +50,7 @@ export function ContactDialog({ email, onClose, onCopyEmail }: ContactDialogProp
             </p>
           </div>
           <button type="button" className="spt-x" onClick={onClose} aria-label="Close">
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round">
-              <path d="m2.5 2.5 7 7M9.5 2.5l-7 7" />
-            </svg>
+            <Icon name="close" />
           </button>
         </div>
         <label className="spt-field">

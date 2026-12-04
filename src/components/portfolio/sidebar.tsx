@@ -1,6 +1,6 @@
 import Image from "next/image"
+import { Icon } from "@/components/icons"
 import type { Resume } from "@/types/resume"
-import { DetailIcon, DownloadIcon, SocialIcon } from "./graphics/icons"
 import { Portrait } from "./graphics/portrait"
 import { Signature } from "./graphics/signature"
 
@@ -26,7 +26,7 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
         <ul className="spt-details">
           {details.map((d, i) => (
             <li key={i}>
-              <DetailIcon icon={d.icon} />
+              <Icon name={d.icon} className="spt-ico" />
               {d.label}
             </li>
           ))}
@@ -38,9 +38,7 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
             {socials.map((s, i) => (
               <li key={i}>
                 <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label}>
-                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                    <SocialIcon icon={s.icon} />
-                  </svg>
+                  <Icon name={s.icon} />
                 </a>
               </li>
             ))}
@@ -48,13 +46,11 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
         )}
         <div className="spt-actions">
           <a className="spt-btn spt-btn-dark" href={cvUrl} download target="_blank" rel="noreferrer">
-            <DownloadIcon />
+            <Icon name="download" className="spt-dl" />
             Download CV
           </a>
           <button type="button" className="spt-btn spt-btn-soft" onClick={onCopyEmail} aria-label={"Copy " + email} title={"Copy " + email}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <SocialIcon icon="mail" />
-            </svg>
+            <Icon name="mail" />
           </button>
         </div>
       </div>

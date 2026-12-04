@@ -52,8 +52,10 @@ src/
     sections/               Hero, About, Experience, Projects, Education,
                             Skills and Contact, plus the Section wrapper
                             and the date range they share
-    graphics/               Inline SVG: icons, logo tiles, the portrait,
+    graphics/               Inline SVG drawings: logo tiles, the portrait,
                             the hero illustration and the signature
+  components/icons/         One file per icon, and `<Icon name="…" />` to
+                            use one
   data/
     resume.ts               All of the site's content
     signature.ts            The handwritten signature, as pen strokes

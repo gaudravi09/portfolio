@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Icon } from "@/components/icons"
 import type { School } from "@/types/resume"
 import { LogoTile } from "../graphics/logo-tile"
 import { DateRange } from "./date-range"
@@ -40,9 +41,7 @@ export function Education({ id, education }: { id: string; education: School[] }
                     </div>
                     <button type="button" className="spt-more" aria-expanded={isOpen} aria-controls={fold} onClick={() => setOpen(isOpen ? null : i)}>
                       {isOpen ? "Less" : "Highlights"}
-                      <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m2 3.5 3 3 3-3" />
-                      </svg>
+                      <Icon name="chevron-down" size={9} />
                     </button>
                   </>
                 )}

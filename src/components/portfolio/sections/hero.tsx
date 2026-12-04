@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Icon } from "@/components/icons"
 import { useLater } from "@/hooks/use-later"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import type { Company } from "@/types/resume"
@@ -83,9 +84,7 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
             ))}
           </span>
           View Experience
-          <svg className="spt-cta-arrow" viewBox="0 0 14 14" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" />
-          </svg>
+          <Icon name="arrow-right" size={13} className="spt-cta-arrow" />
         </button>
       )}
     </header>
