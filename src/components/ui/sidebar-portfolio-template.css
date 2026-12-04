@@ -106,28 +106,29 @@
 .spt-role:hover::before,.spt-role[data-hit]::before{background:var(--spt-accent);box-shadow:inset 0 0 0 1.5px var(--spt-accent)}
 .spt-role[data-dim]{opacity:.32}
 .spt-role-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.spt-role h3,.spt-edu h3{font-size:17px;line-height:1.25;margin:0}
+.spt-role h3,.spt-card h3{font-size:17px;line-height:1.25;margin:0}
 .spt-meta{margin:2px 0 0;font-size:12px;color:var(--spt-muted)}
 .spt-meta span{margin:0 5px;opacity:.7}
 .spt-meta a{text-decoration:underline;text-decoration-color:var(--spt-faint);text-underline-offset:3px;transition:color .2s}
 .spt-meta a:hover{color:var(--spt-ink)}
 .spt-date{margin:0;font-size:11.5px;color:var(--spt-muted);text-align:right;white-space:nowrap;flex:none}
 .spt-date small{display:block;font-size:10.5px;color:var(--spt-faint);height:15px}
-.spt-role .spt-p,.spt-edu .spt-p{margin:10px 0 0;font-size:12.5px;line-height:1.65}
+.spt-role .spt-p,.spt-card .spt-p{margin:10px 0 0;font-size:12.5px;line-height:1.65}
 .spt-bul{list-style:disc;margin:8px 0 0;padding:0 0 0 16px;font-size:12.5px;color:var(--spt-muted);line-height:1.8}
 .spt-bul li::marker{color:var(--spt-faint)}
 .spt-tags{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.spt-tags button{height:21px;padding:0 7px;border-radius:3px;font-size:11px;color:var(--spt-muted);box-shadow:inset 0 0 0 1px var(--spt-line);transition:color .2s,box-shadow .2s,background .2s}
+.spt-tags button,.spt-tags span{height:21px;padding:0 7px;border-radius:3px;font-size:11px;color:var(--spt-muted);box-shadow:inset 0 0 0 1px var(--spt-line);transition:color .2s,box-shadow .2s,background .2s}
+.spt-tags span{display:inline-flex;align-items:center}
 .spt-tags button:hover{color:var(--spt-ink);box-shadow:inset 0 0 0 1px var(--spt-faint)}
 .spt-tags button[aria-pressed="true"]{color:#fff;background:var(--spt-accent);box-shadow:none}
 .spt-logo{display:grid;place-items:center;border-radius:4px;flex:none;overflow:hidden}
 .spt-logo.is-round{border-radius:50%}
 .spt-logo b{color:#fff;font-size:11px;font-weight:600;line-height:1}
 
-/* education */
-.spt-edus{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.spt-edu{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 14px;padding:14px;margin:0 -14px;border-radius:6px;transition:background .25s}
-.spt-edu:hover{background:var(--spt-soft)}
+/* projects and education */
+.spt-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.spt-card{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 14px;padding:14px;margin:0 -14px;border-radius:6px;transition:background .25s}
+.spt-card:hover{background:var(--spt-soft)}
 .spt-more{margin-top:8px;font-size:12px;color:var(--spt-muted);display:inline-flex;gap:5px;align-items:center}
 .spt-more:hover{color:var(--spt-ink)}
 .spt-more svg{transition:transform .3s}

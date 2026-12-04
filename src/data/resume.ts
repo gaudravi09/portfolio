@@ -152,6 +152,24 @@ export const resume: SidebarPortfolioTemplateProps = {
     },
   ],
 
+  projects: [
+    {
+      name: "Capacitor Offline Speech Recognition Plugin",
+      kind: "Open Source",
+      logo: { color: "#7b2fe0", glyph: "cube" },
+      links: [
+        { label: "GitHub", href: "https://github.com/gaudravi09/capacitor-offline-speech-recognition" },
+        { label: "npm", href: "https://www.npmjs.com/package/capacitor-offline-speech-recognition" },
+      ],
+      highlights: [
+        "Built and published an open-source Capacitor plugin on npm that adds offline, on-device speech-to-text to Ionic apps on Android and iOS using the Vosk speech recognition engine, now at 250+ weekly downloads with a peak of 2,000+.",
+        "Wrote the native Android layer in Java and the iOS layer in Swift, working directly with the Vosk team to integrate their offline models, and exposed both through a single TypeScript API.",
+        "Built an offline voice app for a DI Solutions client with the plugin and the official Capacitor Text-to-Speech plugin, delivering the project in 2 weeks.",
+      ],
+      tech: ["Capacitor", "Ionic", "Angular", "TypeScript", "Java", "Swift", "Vosk"],
+    },
+  ],
+
   education: [
     {
       school: "SDJ International College, Veer Narmad South Gujarat University (VNSGU), Surat",

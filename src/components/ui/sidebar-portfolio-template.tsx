@@ -4,7 +4,8 @@
 // paper page with a sticky profile sidebar (portrait, bio, a signature that
 // writes itself, details, socials, a CV download) and a reading column: a
 // line-drawn hero with little things orbiting the developer, About with key
-// skills, an Experience timeline, Education, Skills by group and Contact.
+// skills, an Experience timeline, Projects, Education, Skills by group and
+// Contact.
 //
 // It is meant to be used, not just looked at. The nav follows the scroll and
 // glides between sections. Click a key skill and the timeline lights up the
@@ -40,6 +41,16 @@ export type SptRole = {
   skills?: string[]
 }
 export type SptCompany = { company: string; logo?: SptLogo; roles: SptRole[] }
+export type SptProject = {
+  name: string
+  /** What sort of project it is, e.g. "Open Source". */
+  kind: string
+  links?: { label: string; href: string }[]
+  highlights?: string[]
+  /** The stack, shown as tags. */
+  tech?: string[]
+  logo?: SptLogo
+}
 export type SptSchool = {
   school: string
   degree: string
@@ -68,6 +79,7 @@ export interface SidebarPortfolioTemplateProps {
   about: string[]
   keySkills: string[]
   experience: SptCompany[]
+  projects: SptProject[]
   education: SptSchool[]
   skills: SptSkillGroup[]
   contactTitle: string
@@ -512,7 +524,7 @@ function HeroArt({ dotRefs }: { dotRefs: React.MutableRefObject<(SVGCircleElemen
 
 type Toast = { id: number; text: string }
 type Quip = { id: number; text: string }
-type Key = "about" | "experience" | "education" | "skills" | "contact"
+type Key = "about" | "experience" | "projects" | "education" | "skills" | "contact"
 
 export default function SidebarPortfolioTemplate({
   name,
@@ -529,6 +541,7 @@ export default function SidebarPortfolioTemplate({
   about,
   keySkills,
   experience,
+  projects,
   education,
   skills,
   contactTitle,
@@ -571,6 +584,7 @@ export default function SidebarPortfolioTemplate({
     [
       ["about", "About", about.length > 0 || keySkills.length > 0],
       ["experience", "Experience", experience.length > 0],
+      ["projects", "Projects", projects.length > 0],
       ["education", "Education", education.length > 0],
       ["skills", "Skills", skills.length > 0],
     ] as [Key, string, boolean][]
@@ -1059,6 +1073,54 @@ export default function SidebarPortfolioTemplate({
                 </section>
               )}
 
+              {/* projects */}
+              {projects.length > 0 && (
+                <section id={sid("projects")} aria-labelledby={sid("projects") + "-h"} className="spt-sec">
+                  <div {...reveal("projects")}>
+                    <h2 id={sid("projects") + "-h"} className="spt-h2 spt-serif">
+                      Projects
+                    </h2>
+                    <ul className="spt-cards">
+                      {projects.map((pr, i) => (
+                        <li key={i} className="spt-card">
+                          <LogoTile logo={pr.logo} name={pr.name} />
+                          <div>
+                            <h3 className="spt-serif">{pr.name}</h3>
+                            <p className="spt-meta">
+                              {pr.kind}
+                              {pr.links?.map((l) => (
+                                <React.Fragment key={l.href}>
+                                  <span aria-hidden="true">•</span>
+                                  <a href={l.href} target="_blank" rel="noreferrer">
+                                    {l.label}
+                                  </a>
+                                </React.Fragment>
+                              ))}
+                            </p>
+                            {pr.highlights && pr.highlights.length > 0 && (
+                              <ul className="spt-bul">
+                                {pr.highlights.map((h, hi) => (
+                                  <li key={hi}>{h}</li>
+                                ))}
+                              </ul>
+                            )}
+                            {pr.tech && pr.tech.length > 0 && (
+                              <ul className="spt-tags" aria-label="Built with">
+                                {pr.tech.map((t) => (
+                                  <li key={t}>
+                                    <span>{t}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              )}
+
               {/* education */}
               {education.length > 0 && (
                 <section id={sid("education")} aria-labelledby={sid("education") + "-h"} className="spt-sec">
@@ -1066,12 +1128,12 @@ export default function SidebarPortfolioTemplate({
                     <h2 id={sid("education") + "-h"} className="spt-h2 spt-serif">
                       Education
                     </h2>
-                    <ul className="spt-edus">
+                    <ul className="spt-cards">
                       {education.map((s, i) => {
                         const open = openEdu === i
                         const fold = uid + "-edu-" + i
                         return (
-                          <li key={i} className="spt-edu">
+                          <li key={i} className="spt-card">
                             <LogoTile logo={s.logo} name={s.school} />
                             <div>
                               <div className="spt-role-head">
