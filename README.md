@@ -9,6 +9,7 @@ Projects, Education, Skills and Contact.
 - [Next.js 16](https://nextjs.org) (App Router) and React 19
 - TypeScript, strict mode
 - Plain CSS, no UI or styling libraries. Every icon and illustration is inline SVG.
+- ESLint for code problems, Prettier for formatting
 
 ## Getting started
 
@@ -27,6 +28,8 @@ Then open http://localhost:3000.
 | `npm run build` | Builds the site for production |
 | `npm start` | Serves the production build |
 | `npm run lint` | Runs ESLint |
+| `npm run format` | Formats every file with Prettier |
+| `npm run format:check` | Lists the files Prettier would change, without changing them |
 | `npm run typecheck` | Runs the TypeScript compiler without emitting files |
 
 ## Project structure
