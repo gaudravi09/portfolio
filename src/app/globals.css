@@ -3,6 +3,8 @@
 html {
   background: #faf6f0;
   color-scheme: light;
+  /* no blue flash over buttons and links when they are tapped on a phone */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html.dark {
