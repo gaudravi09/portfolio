@@ -1,0 +1,9 @@
+/* The portfolio component paints and scrolls its own page. This only clears
+   the browser defaults around it and matches its paper colour. */
+html {
+  background: #faf6f0;
+}
+
+body {
+  margin: 0;
+}
