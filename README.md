@@ -37,6 +37,8 @@ Then open http://localhost:3000.
 ```
 public/
   Ravi_Gaud_Resume.pdf      The file behind "Download CV"
+  ravi-gaud.jpg             The photo in the sidebar
+  logos/                    Company and client logos
 src/
   app/                      Routes and the document
     layout.tsx              Page metadata and the theme script
@@ -62,8 +64,8 @@ src/
   data/
     resume.ts               All of the site's content
     signature.ts            The handwritten signature, as pen strokes
-  hooks/                    Scroll spy, reveal on scroll, reduced motion,
-                            the clock, toasts and timeouts
+  hooks/                    Scroll spy, reveal on scroll, in view, reduced
+                            motion, the clock, toasts and timeouts
   lib/                      Plain functions: date spans and skill matching
   types/
     resume.ts               The shape of the content
@@ -78,8 +80,11 @@ Everything the page says lives in [`src/data/resume.ts`](src/data/resume.ts).
 Edit that file to change the text, roles, projects, skills or links.
 
 - **Resume PDF:** replace `public/Ravi_Gaud_Resume.pdf`, keeping the file name.
-- **Photo:** the sidebar shows a drawn portrait. To use a photo, add it to
-  `public/` and set `avatarSrc: "/your-photo.jpg"` in `resume.ts`.
+- **Photo:** replace `public/ravi-gaud.jpg`, or point `avatarSrc` in `resume.ts`
+  at another file in `public/`. Without `avatarSrc`, a drawn portrait is shown.
+- **Logos:** put the image in `public/logos/` and set `src` on the `logo` of a
+  company, a role's client, a project or a school in `resume.ts`. Without
+  `src`, the tile shows a glyph or letters.
 - **Signature:** the strokes in `src/data/signature.ts` were redrawn from a photo
   of the handwritten signature. Each one is an SVG path with a pen width and
   the time it takes to write. Remove `signature` from `resume.ts` to hide it.

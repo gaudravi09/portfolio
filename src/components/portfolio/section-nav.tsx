@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import * as React from 'react';
 import { Icon } from '@/components/icons';
 import { ThemeToggle } from './theme-toggle';
@@ -10,13 +11,15 @@ type SectionNavProps<K extends string> = {
   active: K | null;
   /** Whether the page has scrolled, which draws the nav's bottom border. */
   stuck: boolean;
+  /** A photo for the back-to-top button, in place of its icon. */
+  photoSrc?: string;
   onNavigate: (key: K) => void;
   onTop: () => void;
   onContact: (e: React.MouseEvent<HTMLElement>) => void;
 };
 
 /** The sticky bar over the reading column: section links, the theme toggle and Contact Me. */
-export function SectionNav<K extends string>({ items, active, stuck, onNavigate, onTop, onContact }: SectionNavProps<K>) {
+export function SectionNav<K extends string>({ items, active, stuck, photoSrc, onNavigate, onTop, onContact }: SectionNavProps<K>) {
   const linksRef = React.useRef<HTMLUListElement | null>(null);
   const pillRef = React.useRef<HTMLLIElement | null>(null);
 
@@ -41,7 +44,7 @@ export function SectionNav<K extends string>({ items, active, stuck, onNavigate,
   return (
     <nav className="spt-nav" data-stuck={stuck ? '' : undefined} aria-label="Sections">
       <button type="button" className="spt-mark" aria-label="Back to top" onClick={onTop}>
-        <Icon name="user" />
+        {photoSrc ? <Image src={photoSrc} alt="" width={56} height={56} /> : <Icon name="user" />}
       </button>
       <ul className="spt-links" ref={linksRef}>
         <li ref={pillRef} className="spt-pill" aria-hidden="true" />

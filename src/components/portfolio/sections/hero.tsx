@@ -13,7 +13,7 @@ type HeroProps = {
   tagline: string;
   /** What floats up when the drawing is clicked. */
   quips: string[];
-  /** The first few logos sit on the View Experience button. */
+  /** Their logos, and those of the clients worked for, sit on the View Experience button. */
   companies: Company[];
   onViewExperience: () => void;
 };
@@ -26,6 +26,14 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
   const reduced = useReducedMotion();
   const later = useLater();
   const [quips, setQuips] = React.useState<Quip[]>([]);
+
+  // The marks on the button: each company, then the clients that have a logo.
+  const marks = companies
+    .flatMap((co) => [
+      { logo: co.logo, name: co.company },
+      ...co.roles.flatMap((role) => (role.client?.logo ? [{ logo: role.client.logo, name: role.client.name }] : []))
+    ])
+    .slice(0, 5);
 
   // A click spins the orbits up and floats the next quip out of the laptop.
   const poke = () => {
@@ -79,8 +87,8 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
       {companies.length > 0 && (
         <button type="button" className="spt-cta" onClick={onViewExperience}>
           <span className="spt-stack">
-            {companies.slice(0, 3).map((co, i) => (
-              <LogoTile key={i} logo={co.logo} name={co.company} size={20} round />
+            {marks.map((mark, i) => (
+              <LogoTile key={i} logo={mark.logo} name={mark.name} size={20} round />
             ))}
           </span>
           View Experience

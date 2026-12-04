@@ -1,19 +1,24 @@
 import Image from 'next/image';
+import type * as React from 'react';
 import { Icon } from '@/components/icons';
 import type { Resume } from '@/types/resume';
 import { Portrait } from './graphics/portrait';
 import { Signature } from './graphics/signature';
 
 type SidebarProps = Pick<Resume, 'name' | 'role' | 'bio' | 'avatarSrc' | 'signature' | 'details' | 'socials' | 'email' | 'cvUrl'> & {
+  /** Put on the picture, so the page can tell when it has scrolled out of view. */
+  avatarRef: React.RefObject<HTMLDivElement | null>;
   onCopyEmail: () => void;
 };
 
 /** The profile card: sticky beside the page when it is wide, stacked on top when it is narrow. */
-export function Sidebar({ name, role, bio, avatarSrc, signature, details, socials, email, cvUrl, onCopyEmail }: SidebarProps) {
+export function Sidebar({ name, role, bio, avatarSrc, signature, details, socials, email, cvUrl, avatarRef, onCopyEmail }: SidebarProps) {
   return (
     <aside className="spt-side" aria-label="Profile">
       <div className="spt-side-top">
-        <div className="spt-avatar">{avatarSrc ? <Image src={avatarSrc} alt={name} width={76} height={76} /> : <Portrait />}</div>
+        <div className="spt-avatar" ref={avatarRef}>
+          {avatarSrc ? <Image src={avatarSrc} alt={name} width={76} height={76} /> : <Portrait />}
+        </div>
         <div>
           <h2 className="spt-name spt-serif">{name}</h2>
           <p className="spt-role">{role}</p>

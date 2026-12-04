@@ -10,6 +10,7 @@
 // Adapted from sidebar-portfolio-template by Kedhareswer Naidu
 // (https://kedhar.pages.dev), MIT licensed.
 import * as React from 'react';
+import { useInView } from '@/hooks/use-in-view';
 import { useLater } from '@/hooks/use-later';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useScrollSpy } from '@/hooks/use-scroll-spy';
@@ -44,6 +45,9 @@ export default function Portfolio(resume: Resume) {
   const { email, about, keySkills, experience, projects, education, skills } = resume;
 
   const scrollRef = React.useRef<HTMLDivElement | null>(null);
+  const avatarRef = React.useRef<HTMLDivElement | null>(null);
+  // once the sidebar picture has scrolled away, the nav carries the photo
+  const avatarInView = useInView(avatarRef);
   const openerRef = React.useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
   const later = useLater();
@@ -115,6 +119,7 @@ export default function Portfolio(resume: Resume) {
             role={resume.role}
             bio={resume.bio}
             avatarSrc={resume.avatarSrc}
+            avatarRef={avatarRef}
             signature={resume.signature}
             details={resume.details}
             socials={resume.socials}
@@ -124,7 +129,15 @@ export default function Portfolio(resume: Resume) {
           />
 
           <div className="spt-main">
-            <SectionNav items={navItems} active={active} stuck={stuck} onNavigate={goToSection} onTop={() => scrollTo(0)} onContact={openDialog} />
+            <SectionNav
+              items={navItems}
+              active={active}
+              stuck={stuck}
+              photoSrc={avatarInView ? undefined : resume.avatarSrc}
+              onNavigate={goToSection}
+              onTop={() => scrollTo(0)}
+              onContact={openDialog}
+            />
 
             <div className="spt-col">
               <Hero

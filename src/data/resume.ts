@@ -5,6 +5,7 @@ import { signature } from './signature';
 export const resume: Resume = {
   name: 'Ravi Gaud',
   role: 'Full Stack Developer & Team Lead',
+  avatarSrc: '/ravi-gaud.jpg',
   bio: '4+ years building web, mobile, and AI applications. Grew from intern to team lead at DI Solutions.',
   signature,
   details: [
@@ -36,11 +37,11 @@ export const resume: Resume = {
   experience: [
     {
       company: 'DI Solutions',
-      logo: { color: '#3450f0', text: 'DI' },
+      logo: { color: '#fff', src: '/logos/di-solutions.svg' },
       roles: [
         {
           title: 'Team Lead & Full Stack AI Developer',
-          client: { name: 'ByDesign', href: 'https://bydesign.io' },
+          client: { name: 'ByDesign', href: 'https://bydesign.io', logo: { color: '#fff', src: '/logos/bydesign.png' } },
           start: 'Mar 2026',
           end: 'Present',
           summary:
@@ -59,7 +60,7 @@ export const resume: Resume = {
         },
         {
           title: 'Team Lead & Full Stack Developer',
-          client: { name: 'GetNetworked', href: 'https://getnetworked.com' },
+          client: { name: 'GetNetworked', href: 'https://getnetworked.com', logo: { color: '#fff', src: '/logos/getnetworked.png' } },
           start: 'May 2025',
           end: 'Mar 2026',
           summary:
@@ -78,7 +79,7 @@ export const resume: Resume = {
         },
         {
           title: 'Software Developer',
-          client: { name: 'Basil POS', href: 'https://posbasil.com' },
+          client: { name: 'Basil POS', href: 'https://posbasil.com', logo: { color: '#fff', src: '/logos/basil-pos.png' } },
           start: 'Oct 2023',
           end: 'May 2025',
           summary:
@@ -94,7 +95,7 @@ export const resume: Resume = {
         },
         {
           title: 'Software Developer',
-          client: { name: 'Rewaa', href: 'https://rewaa.com' },
+          client: { name: 'Rewaa', href: 'https://rewaa.com', logo: { color: '#fff', src: '/logos/rewaa.png' } },
           start: 'Oct 2022',
           end: 'Oct 2023',
           summary:

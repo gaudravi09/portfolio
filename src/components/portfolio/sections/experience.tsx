@@ -57,7 +57,7 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
             {role.client && (
               <>
                 <span aria-hidden="true">•</span>
-                Client:{' '}
+                Client: {role.client.logo && <LogoTile logo={role.client.logo} name={role.client.name} size={15} />}
                 {role.client.href ? (
                   <a href={role.client.href} target="_blank" rel="noreferrer">
                     {role.client.name}

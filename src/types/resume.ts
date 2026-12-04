@@ -4,12 +4,15 @@ export type GlyphName = 'cap' | 'cube';
 
 export type Detail = { icon: DetailIconName; label: string };
 export type Social = { label: string; href: string; icon: SocialIconName };
-/** A company, project or school mark: a coloured tile with a drawn glyph, or its initial. */
-export type Logo = { color: string; glyph?: GlyphName; text?: string };
+/**
+ * A company, project or school mark: a coloured tile with a logo image, a drawn glyph, or its initial.
+ * `src` is an image in /public, e.g. "/logos/acme.svg". It wins over `glyph` and `text`.
+ */
+export type Logo = { color: string; src?: string; glyph?: GlyphName; text?: string };
 export type Role = {
   title: string;
   /** Who the work was for, shown after the company name and linked when there is an `href`. */
-  client?: { name: string; href?: string };
+  client?: { name: string; href?: string; logo?: Logo };
   /** "Jan 2025", "2021" or "Present". */
   start: string;
   end: string;
