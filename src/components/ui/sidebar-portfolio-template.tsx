@@ -101,8 +101,6 @@ export interface SidebarPortfolioTemplateProps {
   ink?: string
   darkPaper?: string
   darkInk?: string
-  /** "auto" follows a `.dark` ancestor, the shadcn convention. */
-  theme?: "auto" | "light" | "dark"
   themeToggle?: boolean
   /** Root height. The page scrolls inside it. Always a definite length. */
   height?: string
@@ -777,7 +775,6 @@ export default function SidebarPortfolioTemplate({
   ink = "#1f1512",
   darkPaper = "#15110e",
   darkInk = "#f1ebe3",
-  theme = "auto",
   themeToggle = true,
   height = "100svh",
   className = "",
@@ -796,7 +793,6 @@ export default function SidebarPortfolioTemplate({
   const seq = React.useRef(0)
   const timers = React.useRef([] as number[])
 
-  const [mode, setMode] = React.useState(theme)
   const reduced = useReducedMotion()
   const now = useNow()
   const [active, setActive] = React.useState(null as Key | null)
@@ -813,8 +809,6 @@ export default function SidebarPortfolioTemplate({
   const [sigRun, setSigRun] = React.useState(0)
   const [seen, setSeen] = React.useState({} as { [k: string]: boolean })
   const [lit, setLit] = React.useState(false)
-
-  React.useEffect(() => setMode(theme), [theme])
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms))
@@ -1005,9 +999,15 @@ export default function SidebarPortfolioTemplate({
     say("CV downloaded")
   }
 
+  // The page is dark when <html> has the `dark` class. The root layout sets it
+  // before first paint from this saved choice, or else from the system theme.
   const flipTheme = () => {
-    const dark = mode === "auto" ? !!rootRef.current?.parentElement?.closest(".dark") : mode === "dark"
-    setMode(dark ? "light" : "dark")
+    const dark = document.documentElement.classList.toggle("dark")
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light")
+    } catch {
+      // storage is blocked: the choice lasts until the page is reloaded
+    }
   }
 
   const openDialog = (e: React.MouseEvent<HTMLElement>) => {
@@ -1067,7 +1067,6 @@ export default function SidebarPortfolioTemplate({
     <div
       ref={rootRef}
       className={"spt-root " + className}
-      data-theme={mode}
       data-motion={reduced === false ? "on" : "off"}
       style={
         {

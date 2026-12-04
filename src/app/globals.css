@@ -1,7 +1,13 @@
 /* The portfolio component paints and scrolls its own page. This only clears
-   the browser defaults around it and matches its paper colour. */
+   the browser defaults around it and matches its paper colour in both themes. */
 html {
   background: #faf6f0;
+  color-scheme: light;
+}
+
+html.dark {
+  background: #15110e;
+  color-scheme: dark;
 }
 
 body {
