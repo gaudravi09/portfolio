@@ -16,6 +16,7 @@ export const resume: SidebarPortfolioTemplateProps = {
     { label: "Stack Overflow", href: "https://stackoverflow.com/users/gaudravi09", icon: "globe" },
   ],
   email: "gaudravi09@gmail.com",
+  cvUrl: "/Ravi_Gaud_Resume.pdf",
 
   headline: "Full Stack Developer & Team Lead",
   tagline:
