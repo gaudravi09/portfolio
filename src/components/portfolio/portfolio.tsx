@@ -1,6 +1,6 @@
 "use client"
 
-// Sidebar Portfolio Template — a whole one-page portfolio in one file. A quiet
+// The portfolio — a whole one-page portfolio. A quiet
 // paper page with a sticky profile sidebar (portrait, bio, a signature that
 // writes itself, details, socials, a CV download) and a reading column: a
 // line-drawn hero with little things orbiting the developer, About with key
@@ -12,84 +12,14 @@
 // roles that used it. Click the hero and it tells you what just shipped. The
 // mail button copies your address, Contact Me opens a small compose sheet,
 // and the moon flips the page dark. Everything is drawn here: no fonts, images
-// or packages. Its styles live beside it in sidebar-portfolio-template.css.
+// or packages. Its styles live beside it in portfolio.css.
 //
 // Adapted from sidebar-portfolio-template by Kedhareswer Naidu
 // (https://kedhar.pages.dev), MIT licensed.
 import * as React from "react"
 import Image from "next/image"
-import "./sidebar-portfolio-template.css"
-
-/* ---------- types ---------- */
-
-export type SptDetailIcon = "pin" | "briefcase" | "spark"
-export type SptSocialIcon = "linkedin" | "github" | "stackoverflow" | "mail"
-export type SptGlyph = "cap" | "cube"
-
-export type SptDetail = { icon: SptDetailIcon; label: string }
-export type SptSocial = { label: string; href: string; icon: SptSocialIcon }
-/** A company, project or school mark: a coloured tile with a drawn glyph, or its initial. */
-export type SptLogo = { color: string; glyph?: SptGlyph; text?: string }
-export type SptRole = {
-  title: string
-  /** Who the work was for, shown after the company name and linked when there is an `href`. */
-  client?: { name: string; href?: string }
-  /** "Jan 2025", "2021" or "Present". */
-  start: string
-  end: string
-  summary?: string
-  highlights?: string[]
-  /** Match `keySkills` labels so the About chips can light this role up. */
-  skills?: string[]
-}
-export type SptCompany = { company: string; logo?: SptLogo; roles: SptRole[] }
-export type SptProject = {
-  name: string
-  /** What sort of project it is, e.g. "Open Source". */
-  kind: string
-  links?: { label: string; href: string }[]
-  highlights?: string[]
-  /** The stack, shown as tags. */
-  tech?: string[]
-  logo?: SptLogo
-}
-export type SptSchool = {
-  school: string
-  degree: string
-  start: string
-  end: string
-  summary?: string
-  notes?: string[]
-  logo?: SptLogo
-}
-export type SptSkillGroup = { name: string; items: string[] }
-export interface SidebarPortfolioTemplateProps {
-  name: string
-  role: string
-  bio: string
-  /** A photo in /public, e.g. "/me.jpg". Without one, an illustrated portrait is drawn. */
-  avatarSrc?: string
-  details: SptDetail[]
-  socials: SptSocial[]
-  email: string
-  /** The CV behind Download CV, e.g. a PDF in /public. */
-  cvUrl: string
-  headline: string
-  tagline: string
-  /** What floats up when the hero drawing is clicked. */
-  heroQuips: string[]
-  about: string[]
-  keySkills: string[]
-  experience: SptCompany[]
-  projects: SptProject[]
-  education: SptSchool[]
-  skills: SptSkillGroup[]
-  contactTitle: string
-  contactText: string
-  /** IANA zone for the local-time line in Contact, e.g. "Asia/Kolkata". */
-  timeZone: string
-  city: string
-}
+import type { DetailIconName, GlyphName, Logo, Resume, Role, SocialIconName } from "@/types/resume"
+import "./portfolio.css"
 
 // #region dates
 // "Jan 2025" / "January 2025" / "2021" / "Present" → months since year 0, and
@@ -221,7 +151,7 @@ function useNow(): Date | null {
 
 /* ---------- drawings ---------- */
 
-function DetailIcon({ icon }: { icon: SptDetailIcon }) {
+function DetailIcon({ icon }: { icon: DetailIconName }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.2, strokeLinecap: "round", strokeLinejoin: "round" } as const
   return (
     <svg className="spt-ico" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
@@ -242,7 +172,7 @@ function DetailIcon({ icon }: { icon: SptDetailIcon }) {
   )
 }
 
-function SocialIcon({ icon }: { icon: SptSocialIcon }) {
+function SocialIcon({ icon }: { icon: SocialIconName }) {
   const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.25, strokeLinecap: "round", strokeLinejoin: "round" } as const
   switch (icon) {
     case "linkedin":
@@ -277,7 +207,7 @@ function SocialIcon({ icon }: { icon: SptSocialIcon }) {
   }
 }
 
-function Glyph({ glyph }: { glyph: SptGlyph }) {
+function Glyph({ glyph }: { glyph: GlyphName }) {
   const s = { fill: "none", stroke: "#fff", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const
   switch (glyph) {
     case "cap":
@@ -292,7 +222,7 @@ function Glyph({ glyph }: { glyph: SptGlyph }) {
   }
 }
 
-function LogoTile({ logo, name, size = 22, round = false }: { logo?: SptLogo; name: string; size?: number; round?: boolean }) {
+function LogoTile({ logo, name, size = 22, round = false }: { logo?: Logo; name: string; size?: number; round?: boolean }) {
   const color = logo?.color ?? "#6b6b6b"
   const text = logo?.text ?? (logo?.glyph ? "" : name.trim().charAt(0).toUpperCase())
   return (
@@ -452,7 +382,7 @@ type Toast = { id: number; text: string }
 type Quip = { id: number; text: string }
 type Key = "about" | "experience" | "projects" | "education" | "skills" | "contact"
 
-export default function SidebarPortfolioTemplate({
+export default function Portfolio({
   name,
   role,
   bio,
@@ -474,7 +404,7 @@ export default function SidebarPortfolioTemplate({
   contactText,
   timeZone,
   city,
-}: SidebarPortfolioTemplateProps) {
+}: Resume) {
   const uid = React.useId().replace(/:/g, "")
   const rootRef = React.useRef(null as HTMLDivElement | null)
   const scrollRef = React.useRef(null as HTMLDivElement | null)
@@ -674,7 +604,7 @@ export default function SidebarPortfolioTemplate({
     setFocusSkill(next)
     if (next && jump) later(() => go("experience"), 60)
   }
-  const roleHas = (r: SptRole, s: string) => (r.skills ?? []).some((x) => norm(x) === norm(s))
+  const roleHas = (r: Role, s: string) => (r.skills ?? []).some((x) => norm(x) === norm(s))
   const skillCount = (s: string) => experience.reduce((n, co) => n + co.roles.filter((r) => roleHas(r, s)).length, 0)
 
   const poke = () => {
