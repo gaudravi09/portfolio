@@ -75,7 +75,7 @@ Edit that file to change the text, roles, projects, skills or links.
 - **Resume PDF:** replace `public/Ravi_Gaud_Resume.pdf`, keeping the file name.
 - **Photo:** the sidebar shows a drawn portrait. To use a photo, add it to
   `public/` and set `avatarSrc: "/your-photo.jpg"` in `resume.ts`.
-- **Signature:** the strokes in `src/data/signature.ts` were traced from a scan
+- **Signature:** the strokes in `src/data/signature.ts` were redrawn from a photo
   of the handwritten signature. Each one is an SVG path with a pen width and
   the time it takes to write. Remove `signature` from `resume.ts` to hide it.
 - **Key skills:** each chip under About highlights the roles whose `skills`

@@ -2,7 +2,7 @@ import * as React from "react"
 import type { SignatureArt } from "@/types/resume"
 
 /** How wide the signature is drawn, in pixels. */
-const WIDTH = 164
+const WIDTH = 190
 /** Seconds before the pen starts, and between one stroke and the next. */
 const START = 0.3
 const PEN_LIFT = 0.07
