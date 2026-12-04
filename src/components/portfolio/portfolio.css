@@ -173,14 +173,15 @@
 .spt-toast{position:absolute;left:50%;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--spt-ink);color:var(--spt-paper);font-size:12.5px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transform:translateX(-50%);animation:spt-toast .35s cubic-bezier(.2,1.2,.4,1) both;pointer-events:none}
 
 /* motion */
-.spt-root[data-motion="on"] .spt-sig path{animation:spt-write 2.4s cubic-bezier(.5,0,.3,1) .3s both}
+/* each signature stroke sets its own delay and duration, so they write in turn */
+.spt-root[data-motion="on"] .spt-sig path{animation:spt-write .3s cubic-bezier(.4,0,.3,1) both}
 .spt-root[data-motion="on"] .spt-bob{animation:spt-bob 4.6s ease-in-out infinite}
 .spt-root[data-motion="on"] .spt-blink{transform-box:fill-box;transform-origin:center;animation:spt-blink 5.2s infinite}
 .spt-root[data-motion="on"] .spt-led{animation:spt-led 2.8s ease-in-out infinite}
 .spt-root[data-motion="on"] .spt-quip{animation:spt-quip 1.7s cubic-bezier(.2,.8,.2,1) both}
 .spt-root[data-motion="off"] .spt-quip{opacity:1;transform:translate(-50%,-70px)}
 .spt-root[data-motion="on"] .spt-art-wrap:active .spt-dev{transform:translateY(1px)}
-@keyframes spt-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes spt-write{0%{stroke-dashoffset:1;visibility:hidden}1%{visibility:visible}100%{stroke-dashoffset:0;visibility:visible}}
 @keyframes spt-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes spt-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes spt-led{0%,100%{opacity:1}50%{opacity:.35}}

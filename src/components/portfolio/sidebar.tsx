@@ -4,12 +4,12 @@ import { DetailIcon, DownloadIcon, SocialIcon } from "./graphics/icons"
 import { Portrait } from "./graphics/portrait"
 import { Signature } from "./graphics/signature"
 
-type SidebarProps = Pick<Resume, "name" | "role" | "bio" | "avatarSrc" | "details" | "socials" | "email" | "cvUrl"> & {
+type SidebarProps = Pick<Resume, "name" | "role" | "bio" | "avatarSrc" | "signature" | "details" | "socials" | "email" | "cvUrl"> & {
   onCopyEmail: () => void
 }
 
 /** The profile card: sticky beside the page when it is wide, stacked on top when it is narrow. */
-export function Sidebar({ name, role, bio, avatarSrc, details, socials, email, cvUrl, onCopyEmail }: SidebarProps) {
+export function Sidebar({ name, role, bio, avatarSrc, signature, details, socials, email, cvUrl, onCopyEmail }: SidebarProps) {
   return (
     <aside className="spt-side" aria-label="Profile">
       <div className="spt-side-top">
@@ -20,7 +20,7 @@ export function Sidebar({ name, role, bio, avatarSrc, details, socials, email, c
         </div>
       </div>
       <p className="spt-bio">{bio}</p>
-      <Signature name={name} />
+      {signature && <Signature name={name} art={signature} />}
       <hr className="spt-rule" />
       {details.length > 0 && (
         <ul className="spt-details">

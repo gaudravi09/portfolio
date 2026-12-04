@@ -115,6 +115,7 @@ export default function Portfolio(resume: Resume) {
             role={resume.role}
             bio={resume.bio}
             avatarSrc={resume.avatarSrc}
+            signature={resume.signature}
             details={resume.details}
             socials={resume.socials}
             email={email}
