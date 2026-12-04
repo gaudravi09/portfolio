@@ -28,3 +28,12 @@ export function spanLabel(start: string, end: string, now: Date): string {
   if (mos) parts.push(mos + (mos === 1 ? " mo" : " mos"))
   return parts.join(" ")
 }
+
+/** The time of day in an IANA zone, such as "3:34 PM", or "" when the zone is not valid. */
+export function localTime(now: Date, timeZone: string): string {
+  try {
+    return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone }).format(now)
+  } catch {
+    return ""
+  }
+}
