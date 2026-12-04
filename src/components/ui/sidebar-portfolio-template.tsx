@@ -12,8 +12,10 @@
 // roles that used it. Click the hero and it tells you what just shipped. The
 // mail button copies your address, Contact Me opens a small compose sheet,
 // and the moon flips the page dark. Everything is drawn here: no fonts, images
-// or packages.
-// Its styles live beside it in sidebar-portfolio-template.css.
+// or packages. Its styles live beside it in sidebar-portfolio-template.css.
+//
+// Adapted from sidebar-portfolio-template by Kedhareswer Naidu
+// (https://kedhar.pages.dev), MIT licensed.
 import * as React from "react"
 import Image from "next/image"
 import "./sidebar-portfolio-template.css"

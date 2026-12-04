@@ -1,0 +1,80 @@
+# Ravi Gaud — Portfolio
+
+The personal portfolio of Ravi Gaud, Full Stack Developer & Team Lead. It is a
+single page: a profile sidebar beside a reading column with About, Experience,
+Projects, Education, Skills and Contact.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) and React 19
+- TypeScript, strict mode
+- Plain CSS, no UI or styling libraries. Every icon and illustration is inline SVG.
+
+## Getting started
+
+Requires Node.js 20.9 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the site for production |
+| `npm start` | Serves the production build |
+| `npm run lint` | Runs ESLint |
+| `npm run typecheck` | Runs the TypeScript compiler without emitting files |
+
+## Project structure
+
+```
+public/
+  Ravi_Gaud_Resume.pdf               The file behind "Download CV"
+src/
+  app/
+    layout.tsx                       Page metadata and the theme script
+    page.tsx                         Home page: renders the portfolio with the resume data
+    not-found.tsx                    404 page
+    globals.css                      Page background and 404 styles
+    icon.svg                         Favicon
+  components/ui/
+    sidebar-portfolio-template.tsx   The portfolio component
+    sidebar-portfolio-template.css   Its styles and colour palette
+  data/
+    resume.ts                        All of the site's content
+```
+
+## Updating the content
+
+Everything the page says lives in [`src/data/resume.ts`](src/data/resume.ts).
+Edit that file to change the text, roles, projects, skills or links.
+
+- **Resume PDF:** replace `public/Ravi_Gaud_Resume.pdf`, keeping the file name.
+- **Photo:** the sidebar shows a drawn portrait. To use a photo, add it to
+  `public/` and set `avatarSrc: "/your-photo.jpg"` in `resume.ts`.
+- **Key skills:** each chip under About highlights the roles whose `skills`
+  list contains the same label, so keep the two spellings identical.
+- **Colours:** the accent, paper and ink colours are the custom properties at
+  the top of `sidebar-portfolio-template.css`. The page background in
+  `globals.css` and the theme colours in `layout.tsx` repeat the two paper
+  colours, so change them together.
+
+## Features
+
+- Follows the visitor's light or dark system theme, and remembers their choice
+  when they use the toggle
+- Navigation that tracks the section being read
+- Key-skill chips that highlight the roles where each technology was used
+- A contact sheet that opens a pre-filled email draft, and one-click copy of
+  the email address
+- Responsive from phone to desktop, with reduced-motion support
+
+## Credits
+
+The page is adapted from
+[sidebar-portfolio-template](https://kedhar-components.pages.dev/#sidebar-portfolio-template)
+by [Kedhareswer Naidu](https://kedhar.pages.dev), used under the MIT license.
