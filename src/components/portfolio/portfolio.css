@@ -378,6 +378,8 @@
 .spt-sec {
   padding: 48px 0 44px;
   border-top: 1px solid var(--spt-line);
+  /* a link to the section stops with its heading clear of the sticky nav */
+  scroll-margin-top: 56px;
 }
 .spt-h2 {
   font-size: 28px;

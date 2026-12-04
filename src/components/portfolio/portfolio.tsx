@@ -41,6 +41,21 @@ const SECTIONS: NavItem<SectionKey>[] = [
   { key: 'skills', label: 'Skills' }
 ];
 
+/** Each section's id is also its link: /#projects opens the page at Projects. */
+type Anchor = SectionKey | 'contact';
+
+/** Where to scroll the container so the section's heading sits just clear of the sticky nav. */
+function sectionTop(scroller: HTMLElement, id: string): number | null {
+  const el = document.getElementById(id);
+  if (!el || el.tagName !== 'SECTION' || !scroller.contains(el)) return null;
+  return Math.max(0, el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 56);
+}
+
+/** Puts the section in the address bar (or clears it), so the link can be copied and shared. */
+function showInAddress(id: Anchor | null) {
+  history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+}
+
 export default function Portfolio(resume: Resume) {
   const { email, about, keySkills, experience, projects, education, skills } = resume;
 
@@ -73,13 +88,28 @@ export default function Portfolio(resume: Resume) {
   const scrollTo = (top: number) => {
     scrollRef.current?.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
   };
-  const goToSection = (key: SectionKey) => {
-    const sc = scrollRef.current;
-    const el = document.getElementById(key);
-    if (!sc || !el) return;
-    // 56px leaves the heading clear of the sticky nav
-    scrollTo(el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 56);
+  const goToSection = (id: Anchor) => {
+    const top = scrollRef.current && sectionTop(scrollRef.current, id);
+    if (top == null) return;
+    scrollTo(top);
+    showInAddress(id);
   };
+  const goToTop = () => {
+    scrollTo(0);
+    showInAddress(null);
+  };
+
+  // Arriving at /#projects, or changing the # by hand, lands on that section at once.
+  React.useEffect(() => {
+    const follow = () => {
+      const scroller = scrollRef.current;
+      const top = scroller && sectionTop(scroller, decodeURIComponent(location.hash.slice(1)));
+      if (top != null) scroller?.scrollTo({ top });
+    };
+    follow();
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
+  }, []);
 
   // Picking the highlighted skill again clears it.
   const pickSkill = (skill: string, jump: boolean) => {
@@ -135,7 +165,7 @@ export default function Portfolio(resume: Resume) {
               stuck={stuck}
               photoSrc={avatarInView ? undefined : resume.avatarSrc}
               onNavigate={goToSection}
-              onTop={() => scrollTo(0)}
+              onTop={goToTop}
               onContact={openDialog}
             />
 

@@ -118,6 +118,8 @@ Edit that file to change the text, roles, projects, skills or links.
 - Follows the visitor's light or dark system theme, and remembers their choice
   when they use the toggle
 - Navigation that tracks the section being read
+- A link to each section: `/#about`, `/#experience`, `/#projects`,
+  `/#education`, `/#skills` and `/#contact` open the page at that section
 - Key-skill chips that highlight the roles where each technology was used
 - A contact sheet that opens a pre-filled email draft, and one-click copy of
   the email address
