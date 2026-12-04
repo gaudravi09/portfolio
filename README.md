@@ -33,20 +33,39 @@ Then open http://localhost:3000.
 
 ```
 public/
-  Ravi_Gaud_Resume.pdf               The file behind "Download CV"
+  Ravi_Gaud_Resume.pdf      The file behind "Download CV"
 src/
-  app/
-    layout.tsx                       Page metadata and the theme script
-    page.tsx                         Home page: renders the portfolio with the resume data
-    not-found.tsx                    404 page
-    globals.css                      Page background and 404 styles
-    icon.svg                         Favicon
-  components/ui/
-    sidebar-portfolio-template.tsx   The portfolio component
-    sidebar-portfolio-template.css   Its styles and colour palette
+  app/                      Routes and the document
+    layout.tsx              Page metadata and the theme script
+    page.tsx                Home page: renders the portfolio with the resume data
+    not-found.tsx           404 page
+    globals.css             Page background and 404 styles
+    icon.svg                Favicon
+  components/portfolio/     The page, one piece per file
+    portfolio.tsx           The shell: layout and the state the pieces share
+    portfolio.css           Styles and colour palette for all of it
+    sidebar.tsx             Profile card
+    section-nav.tsx         Sticky section links
+    theme-toggle.tsx        Light and dark switch
+    contact-dialog.tsx      "Contact Me" compose sheet
+    toast.tsx               Confirmation messages
+    sections/               Hero, About, Experience, Projects, Education,
+                            Skills and Contact, plus the Section wrapper
+                            and the date range they share
+    graphics/               Inline SVG: icons, logo tiles, the portrait,
+                            the hero illustration and the signature
   data/
-    resume.ts                        All of the site's content
+    resume.ts               All of the site's content
+  hooks/                    Scroll spy, reveal on scroll, reduced motion,
+                            the clock, toasts and timeouts
+  lib/                      Plain functions: date spans, skill matching
+                            and the signature generator
+  types/
+    resume.ts               The shape of the content
 ```
+
+Only `portfolio.tsx` is marked `"use client"`. Everything it imports runs on
+the client with it.
 
 ## Updating the content
 
@@ -59,7 +78,7 @@ Edit that file to change the text, roles, projects, skills or links.
 - **Key skills:** each chip under About highlights the roles whose `skills`
   list contains the same label, so keep the two spellings identical.
 - **Colours:** the accent, paper and ink colours are the custom properties at
-  the top of `sidebar-portfolio-template.css`. The page background in
+  the top of `src/components/portfolio/portfolio.css`. The page background in
   `globals.css` and the theme colours in `layout.tsx` repeat the two paper
   colours, so change them together.
 
