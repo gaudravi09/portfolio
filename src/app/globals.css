@@ -13,3 +13,35 @@ html.dark {
 body {
   margin: 0;
 }
+
+/* The 404 page, in the same paper, ink and type as the portfolio. */
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #1f1512;
+  font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html.dark .not-found {
+  color: #f1ebe3;
+}
+
+.not-found h1 {
+  margin: 0;
+  font: 400 40px/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.not-found p {
+  margin: 0;
+  opacity: 0.65;
+}
+
+.not-found a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
