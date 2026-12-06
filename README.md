@@ -10,6 +10,7 @@ Projects, Education, Skills and Contact.
 - TypeScript, strict mode
 - Plain CSS, no UI or styling libraries. Every icon and illustration is inline SVG.
 - ESLint for code problems, Prettier for formatting
+- A static export (`output: 'export'`), hosted on Firebase Hosting
 
 ## Getting started
 
@@ -25,8 +26,7 @@ Then open http://localhost:3000.
 | Command                | What it does                                                 |
 | ---------------------- | ------------------------------------------------------------ |
 | `npm run dev`          | Starts the development server                                |
-| `npm run build`        | Builds the site for production                               |
-| `npm start`            | Serves the production build                                  |
+| `npm run build`        | Builds the static site into `out/`                           |
 | `npm run lint`         | Runs ESLint                                                  |
 | `npm run format`       | Formats every file with Prettier                             |
 | `npm run format:check` | Lists the files Prettier would change, without changing them |
@@ -100,9 +100,27 @@ Edit that file to change the text, roles, projects, skills or links.
   `globals.css` and the theme colours in `layout.tsx` repeat the two paper
   colours, so change them together.
 
+## Deployment
+
+The site is a static export, so `npm run build` writes plain files to `out/`
+and Firebase Hosting serves them (project `gaudravi-dev`, see `firebase.json`
+and `.firebaserc`).
+
+- **Pushes to `main`** run `.github/workflows/firebase-hosting-merge.yml`:
+  lint, type check, format check, build, then deploy to the live site. It can
+  also be started by hand from the Actions tab.
+- **Pull requests and other branches** run `.github/workflows/ci.yml`, which
+  does the same checks without deploying.
+- The deploy needs two repository secrets: `FIREBASE_PROJECT_ID` and
+  `FIREBASE_SERVICE_ACCOUNT_GAUDRAVI_DEV`.
+- The old Angular version of the site lives on the `angular` branch.
+- Because the site is static, `cacheComponents`, `partialPrefetching` and
+  server features such as redirects in `next.config.ts` can't be used. Put
+  redirects in `firebase.json` instead.
+
 ## Search engines and sharing
 
-- The site's address is set once, in `src/data/site.ts` (`https://ravigaud.dev`).
+- The site's address is set once, in `src/data/site.ts` (`https://gaudravi-dev.web.app`).
   The canonical link, sitemap, share preview and structured data all use it,
   so change it there if the site is hosted somewhere else.
 - `/robots.txt` and `/sitemap.xml` are generated at build time.

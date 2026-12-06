@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "redirects": [
+      { "source": "/about", "destination": "/", "type": 301 },
+      { "source": "/resume", "destination": "/#experience", "type": 301 },
+      { "source": "/project", "destination": "/#projects", "type": 301 },
+      { "source": "/contact", "destination": "/#contact", "type": 301 },
+      { "source": "/pdf/resume.pdf", "destination": "/Ravi_Gaud_Resume.pdf", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "/_next/static/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      }
+    ]
+  }
+}
