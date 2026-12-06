@@ -15,3 +15,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Portfolio
+
+Personal portfolio of Ravi Gaud: a single page built with Next.js 16 (App Router), React 19 and strict TypeScript. See `README.md` for the project structure and how to update content.
+
+## Commands
+
+- `npm run dev` starts the development server
+- `npm run lint`, `npm run typecheck`, `npm run format:check` and `npm run build` should all pass before committing
+
+## Conventions
+
+- Plain CSS only, no UI or styling libraries. Icons and illustrations are inline SVG.
+- Site content lives in `src/data/resume.ts`, not in components.
+- Prettier settings are in `.prettierrc.json`.
