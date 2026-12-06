@@ -18,6 +18,17 @@ type SectionNavProps<K extends string> = {
   onContact: (e: React.MouseEvent<HTMLElement>) => void;
 };
 
+/** Scrolls the link bar sideways, just enough to show `link` in full with a little room beside it. */
+function revealLink(links: HTMLElement, link: HTMLElement) {
+  const room = 24;
+  const left = link.offsetLeft - room;
+  const right = link.offsetLeft + link.offsetWidth + room - links.clientWidth;
+  const target = left < links.scrollLeft ? left : right > links.scrollLeft ? right : null;
+  if (target === null) return;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  links.scrollTo({ left: Math.max(0, target), behavior: calm ? 'auto' : 'smooth' });
+}
+
 /** The sticky bar over the reading column: section links, the theme toggle and Contact Me. */
 export function SectionNav<K extends string>({ items, active, stuck, photoSrc, onNavigate, onTop, onContact }: SectionNavProps<K>) {
   const linksRef = React.useRef<HTMLUListElement | null>(null);
@@ -35,6 +46,9 @@ export function SectionNav<K extends string>({ items, active, stuck, photoSrc, o
       pill.style.transform = 'translateX(' + (link?.offsetLeft ?? 0) + 'px)';
     };
     place();
+    // Keep the active link in view when the bar is narrower than all the links.
+    const current = links.querySelector<HTMLElement>('a[aria-current="true"]');
+    if (current) revealLink(links, current);
     if (typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(place);
     ro.observe(links);
@@ -55,6 +69,7 @@ export function SectionNav<K extends string>({ items, active, stuck, photoSrc, o
               aria-current={active === item.key ? 'true' : undefined}
               onClick={(e) => {
                 e.preventDefault();
+                if (linksRef.current) revealLink(linksRef.current, e.currentTarget);
                 onNavigate(item.key);
               }}
             >
