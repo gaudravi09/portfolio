@@ -30,9 +30,21 @@ function revealLink(links: HTMLElement, link: HTMLElement) {
 }
 
 /** The sticky bar over the reading column: section links, the theme toggle and Contact Me. */
-export function SectionNav<K extends string>({ items, active, stuck, photoSrc, onNavigate, onTop, onContact }: SectionNavProps<K>) {
+export function SectionNav<K extends string>({ items, active: spied, stuck, photoSrc, onNavigate, onTop, onContact }: SectionNavProps<K>) {
   const linksRef = React.useRef<HTMLUListElement | null>(null);
   const pillRef = React.useRef<HTMLLIElement | null>(null);
+
+  // After a click the page scrolls past the sections in between. Those must not
+  // take the pill, so the clicked link holds it until the page arrives.
+  const [clicked, setClicked] = React.useState<K | null>(null);
+  const active = clicked ?? spied;
+  React.useEffect(() => {
+    if (clicked === null) return;
+    // Let go as soon as the page arrives. A short last section never becomes the
+    // spied one, so do not wait forever either.
+    const timer = setTimeout(() => setClicked(null), spied === clicked ? 0 : 1500);
+    return () => clearTimeout(timer);
+  }, [clicked, spied]);
 
   // Slide the pill under the active link, and keep it there when the bar resizes.
   React.useLayoutEffect(() => {
@@ -69,7 +81,7 @@ export function SectionNav<K extends string>({ items, active, stuck, photoSrc, o
               aria-current={active === item.key ? 'true' : undefined}
               onClick={(e) => {
                 e.preventDefault();
-                if (linksRef.current) revealLink(linksRef.current, e.currentTarget);
+                setClicked(item.key);
                 onNavigate(item.key);
               }}
             >
