@@ -11,7 +11,7 @@ type Quip = { id: number; text: string };
 type HeroProps = {
   headline: string;
   tagline: string;
-  /** What floats up when the drawing is clicked. */
+  /** What floats up from the drawing, on its own every few seconds and when it is clicked. */
   quips: string[];
   /** Their logos, and those of the clients worked for, sit on the View Experience button. */
   companies: Company[];
@@ -35,14 +35,33 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
     ])
     .slice(0, 5);
 
-  // A click spins the orbits up and floats the next quip out of the laptop.
-  const poke = () => {
-    boostRef.current = 5;
+  // Floats the next quip out of the laptop.
+  const showQuip = React.useCallback(() => {
     if (!lines.length) return;
     const id = ++seq.current;
     setQuips((q) => [...q.slice(-2), { id, text: lines[id % lines.length] }]);
     later(() => setQuips((q) => q.filter((x) => x.id !== id)), 1800);
+  }, [lines, later]);
+
+  // A click spins the orbits up as well.
+  const poke = () => {
+    boostRef.current = 5;
+    showQuip();
   };
+
+  // Without a click, a quip floats out every few seconds, except for visitors who
+  // prefer less motion, and while the tab is in the background.
+  React.useEffect(() => {
+    if (reduced !== false) return;
+    const first = setTimeout(showQuip, 1200);
+    const every = setInterval(() => {
+      if (!document.hidden) showQuip();
+    }, 3600);
+    return () => {
+      clearTimeout(first);
+      clearInterval(every);
+    };
+  }, [reduced, showQuip]);
 
   // The floating icons drift with the pointer, through two CSS variables.
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {

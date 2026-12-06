@@ -55,7 +55,7 @@ export function Sidebar({ name, role, bio, avatarSrc, signature, details, social
             Download CV
           </a>
           <button type="button" className="spt-btn spt-btn-soft" onClick={onCopyEmail} aria-label={'Copy ' + email} title={'Copy ' + email}>
-            <Icon name="mail" />
+            <Icon name="mail" size={20} />
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import type { SignatureArt } from '@/types/resume';
 
 /** How wide the signature is drawn, in pixels. */
@@ -6,22 +7,28 @@ const WIDTH = 190;
 /** Seconds before the pen starts, and between one stroke and the next. */
 const START = 0.3;
 const PEN_LIFT = 0.07;
+/** Seconds the finished signature stays before it is written again. */
+const HOLD = 3.5;
 
-/** The signature under the bio. It writes itself stroke by stroke, and again when clicked. */
+/** The signature under the bio. It writes itself stroke by stroke, then again and again. */
 export function Signature({ name, art }: { name: string; art: SignatureArt }) {
   const [run, setRun] = React.useState(0);
+  const reduced = useReducedMotion();
 
   // when each stroke starts: after all the ones before it
   const starts = art.strokes.map((_, i) => art.strokes.slice(0, i).reduce((at, s) => at + s.seconds + PEN_LIFT, START));
 
+  // When the last stroke is done, wait a moment, then write it all again.
+  const last = art.strokes.length - 1;
+  const total = last >= 0 ? starts[last] + art.strokes[last].seconds : 0;
+  React.useEffect(() => {
+    if (reduced !== false || last < 0) return;
+    const timer = setTimeout(() => setRun((n) => n + 1), (total + HOLD) * 1000);
+    return () => clearTimeout(timer);
+  }, [reduced, total, last, run]);
+
   return (
-    <button
-      type="button"
-      className="spt-sig"
-      onClick={() => setRun((n) => n + 1)}
-      aria-label={'Signature of ' + name + '. Click to sign again.'}
-      title="Sign again"
-    >
+    <div className="spt-sig" role="img" aria-label={'Signature of ' + name}>
       {/* a new key restarts the drawing animation */}
       <svg
         key={run}
@@ -44,6 +51,6 @@ export function Signature({ name, art }: { name: string; art: SignatureArt }) {
           />
         ))}
       </svg>
-    </button>
+    </div>
   );
 }

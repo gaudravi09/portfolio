@@ -139,9 +139,6 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-.spt-sig:hover {
-  background: var(--spt-soft);
-}
 .spt-rule {
   height: 1px;
   background: var(--spt-line);
