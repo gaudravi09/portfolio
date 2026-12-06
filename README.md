@@ -51,7 +51,10 @@ src/
     icon.svg                Favicon
   components/portfolio/     The page, one piece per file
     portfolio.tsx           The shell: layout and the state the pieces share
-    portfolio.css           Styles and colour palette for all of it
+    portfolio.css           Lists the files in styles/, in the order they apply
+    styles/                 The styles, one file per area: base (colour
+                            palette), sidebar, nav, hero, timeline, dialog
+                            and so on, with responsive last
     sidebar.tsx             Profile card
     section-nav.tsx         Sticky section links
     theme-toggle.tsx        Light and dark switch
@@ -96,7 +99,7 @@ Edit that file to change the text, roles, projects, skills or links.
 - **Key skills:** each chip under About highlights the roles whose `skills`
   list contains the same label, so keep the two spellings identical.
 - **Colours:** the accent, paper and ink colours are the custom properties at
-  the top of `src/components/portfolio/portfolio.css`. The page background in
+  the top of `src/components/portfolio/styles/base.css`. The page background in
   `globals.css` and the theme colours in `layout.tsx` repeat the two paper
   colours, so change them together.
 

@@ -1,0 +1,19 @@
+/* toast */
+.spt-toast {
+  gap: 8px;
+  left: 50%;
+  z-index: 30;
+  bottom: 18px;
+  display: flex;
+  font-size: 12.5px;
+  padding: 9px 14px;
+  position: absolute;
+  align-items: center;
+  border-radius: 999px;
+  pointer-events: none;
+  color: var(--spt-paper);
+  background: var(--spt-ink);
+  transform: translateX(-50%);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+  animation: spt-toast 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}

@@ -5,7 +5,7 @@
 // Contact. This file is the shell. It lays the pieces out and owns only what
 // they share: the scroll container, the highlighted skill, the contact sheet
 // and the toast. Each piece is its own file beside this one, the drawings are
-// in ./graphics, and the styles for all of it are in portfolio.css.
+// in ./graphics, and the styles for all of it are in ./styles, listed by portfolio.css.
 import * as React from 'react';
 import { sameSkill } from '@/lib/skills';
 import { useLater } from '@/hooks/use-later';

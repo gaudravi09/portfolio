@@ -1,0 +1,25 @@
+.spt-col {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 600px;
+}
+
+.spt-sec {
+  padding: 48px 0 44px;
+  scroll-margin-top: 56px;
+  border-top: 1px solid var(--spt-line);
+}
+
+.spt-h2 {
+  font-size: 28px;
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+
+.spt-p {
+  max-width: 60ch;
+  margin: 0 0 12px;
+  line-height: 1.7;
+  font-size: 13.5px;
+  color: var(--spt-muted);
+}

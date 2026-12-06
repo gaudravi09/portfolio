@@ -1,0 +1,98 @@
+/* dialog */
+.spt-overlay {
+  inset: 0;
+  z-index: 20;
+  padding: 16px;
+  display: grid;
+  position: absolute;
+  place-items: center;
+  backdrop-filter: blur(3px);
+  background: rgba(12, 8, 6, 0.38);
+  -webkit-backdrop-filter: blur(3px);
+  animation: spt-fade 0.25s ease both;
+}
+
+.spt-dialog {
+  overflow: auto;
+  padding: 22px;
+  max-height: 100%;
+  border-radius: 8px;
+  width: min(420px, 100%);
+  background: var(--spt-paper);
+  animation: spt-pop 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--spt-line);
+}
+
+.spt-dialog-head {
+  gap: 12px;
+  display: flex;
+  margin-bottom: 6px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.spt-dialog h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.spt-x {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  border-radius: 50%;
+  place-items: center;
+  color: var(--spt-muted);
+}
+
+.spt-x:hover {
+  color: var(--spt-ink);
+  background: var(--spt-soft2);
+}
+
+.spt-field {
+  gap: 5px;
+  display: grid;
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--spt-muted);
+}
+
+.spt-field input,
+.spt-field textarea {
+  font: inherit;
+  outline: none;
+  font-size: 13px;
+  resize: vertical;
+  padding: 9px 10px;
+  border-radius: 4px;
+  color: var(--spt-ink);
+  background: var(--spt-soft);
+  border: 1px solid var(--spt-line);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.spt-field input:focus-visible,
+.spt-field textarea:focus-visible {
+  outline: none;
+}
+
+.spt-field input:focus,
+.spt-field textarea:focus {
+  background: var(--spt-paper);
+  border-color: var(--spt-accent);
+}
+
+.spt-dialog-actions {
+  gap: 8px;
+  display: flex;
+  margin-top: 16px;
+}
+
+.spt-dialog-actions .spt-btn {
+  flex: 1;
+}

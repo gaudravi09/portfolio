@@ -1,0 +1,56 @@
+.spt-cards {
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  list-style: none;
+}
+
+.spt-card {
+  gap: 0 14px;
+  padding: 14px;
+  display: grid;
+  margin: 0 -14px;
+  border-radius: 6px;
+  transition: background 0.25s;
+  grid-template-columns: 22px minmax(0, 1fr);
+}
+
+.spt-card:hover {
+  background: var(--spt-soft);
+}
+
+.spt-more {
+  gap: 5px;
+  font-size: 12px;
+  margin-top: 8px;
+  align-items: center;
+  display: inline-flex;
+  color: var(--spt-muted);
+}
+
+.spt-more:hover {
+  color: var(--spt-ink);
+}
+
+.spt-more svg {
+  transition: transform 0.3s;
+}
+
+.spt-more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.spt-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.spt-fold[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.spt-fold > div {
+  overflow: hidden;
+}

@@ -1,0 +1,92 @@
+.spt-root {
+  height: 100svh;
+  font-size: 14px;
+  overflow: hidden;
+  line-height: 1.55;
+  position: relative;
+  color-scheme: light;
+  --spt-ink: #1f1512;
+  color: var(--spt-ink);
+  --spt-paper: #faf6f0;
+  --spt-accent: #e5553b;
+  container: spt/inline-size;
+  background: var(--spt-paper);
+  font-family: var(--spt-sans);
+  -webkit-font-smoothing: antialiased;
+  --spt-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --spt-serif: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+:where(.dark) .spt-root {
+  color-scheme: dark;
+  --spt-ink: #f1ebe3;
+  --spt-paper: #15110e;
+}
+
+.spt-root {
+  --spt-line: color-mix(in oklab, var(--spt-ink) 11%, var(--spt-paper));
+  --spt-soft2: color-mix(in oklab, var(--spt-ink) 9%, var(--spt-paper));
+  --spt-muted: color-mix(in oklab, var(--spt-ink) 60%, var(--spt-paper));
+  --spt-faint: color-mix(in oklab, var(--spt-ink) 42%, var(--spt-paper));
+  --spt-soft: color-mix(in oklab, var(--spt-ink) 5.5%, var(--spt-paper));
+}
+
+:where(.spt-root) *,
+:where(.spt-root) *::before,
+:where(.spt-root) *::after {
+  box-sizing: border-box;
+}
+
+.spt-root svg {
+  display: block;
+  max-width: none;
+}
+
+:where(.spt-root) button {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+}
+
+:where(.spt-root) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.spt-root :focus-visible {
+  border-radius: 4px;
+  outline-offset: 2px;
+  outline: 2px solid var(--spt-accent);
+}
+
+.spt-scroll {
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: absolute;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+}
+
+.spt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.spt-serif {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-family: var(--spt-serif);
+}
+
+.spt-sr {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
