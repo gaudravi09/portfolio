@@ -1,8 +1,8 @@
 import { roleUses, sameSkill } from '@/lib/skills';
 import type { Company, Role } from '@/types/resume';
-import { LogoTile } from '../graphics/logo-tile';
-import { DateRange } from './date-range';
-import { Section } from './section';
+import { Section } from '@/components/portfolio/sections/section';
+import { LogoTile } from '@/components/portfolio/graphics/logo-tile';
+import { DateRange } from '@/components/portfolio/sections/date-range';
 
 type ExperienceProps = {
   id: string;
@@ -22,15 +22,18 @@ export function Experience({ id, experience, focusSkill, onPickSkill, onClearSki
           <span>
             Highlighting roles with <b>{focusSkill}</b>
           </span>
+
           <button type="button" onClick={onClearSkill}>
             Clear
           </button>
         </p>
       )}
+
       <ol className="spt-tl">
         {experience.map((co, ci) => (
           <li key={ci} className="spt-co" data-multi={co.roles.length > 1 ? '' : undefined}>
             <LogoTile logo={co.logo} name={co.company} />
+
             <div className="spt-roles">
               {co.roles.map((role, ri) => (
                 <RoleEntry key={ri} role={role} company={co.company} focusSkill={focusSkill} onPickSkill={onPickSkill} />
@@ -52,6 +55,7 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
       <div className="spt-role-head">
         <div>
           <h3 className="spt-serif">{role.title}</h3>
+
           <p className="spt-meta">
             {company}
             {role.client && (
@@ -71,7 +75,9 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
         </div>
         <DateRange start={role.start} end={role.end} />
       </div>
+
       {role.summary && <p className="spt-p">{role.summary}</p>}
+
       {role.highlights && role.highlights.length > 0 && (
         <ul className="spt-bul">
           {role.highlights.map((h, i) => (
@@ -79,6 +85,7 @@ function RoleEntry({ role, company, focusSkill, onPickSkill }: RoleEntryProps) {
           ))}
         </ul>
       )}
+
       {role.skills && role.skills.length > 0 && (
         <ul className="spt-tags" aria-label="Skills used">
           {role.skills.map((skill) => (

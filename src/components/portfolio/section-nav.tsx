@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import * as React from 'react';
 import { Icon } from '@/components/icons';
-import { ThemeToggle } from './theme-toggle';
+import { ThemeToggle } from '@/components/portfolio/theme-toggle';
 
 export type NavItem<K extends string> = { key: K; label: string };
 
@@ -31,8 +31,8 @@ function revealLink(links: HTMLElement, link: HTMLElement) {
 
 /** The sticky bar over the reading column: section links, the theme toggle and Contact Me. */
 export function SectionNav<K extends string>({ items, active: spied, stuck, photoSrc, onNavigate, onTop, onContact }: SectionNavProps<K>) {
-  const linksRef = React.useRef<HTMLUListElement | null>(null);
   const pillRef = React.useRef<HTMLLIElement | null>(null);
+  const linksRef = React.useRef<HTMLUListElement | null>(null);
 
   // After a click the page scrolls past the sections in between. Those must not
   // take the pill, so the clicked link holds it until the page arrives.
@@ -48,15 +48,17 @@ export function SectionNav<K extends string>({ items, active: spied, stuck, phot
 
   // Slide the pill under the active link, and keep it there when the bar resizes.
   React.useLayoutEffect(() => {
-    const links = linksRef.current;
     const pill = pillRef.current;
+    const links = linksRef.current;
     if (!links || !pill) return;
+
     const place = () => {
       const link = links.querySelector<HTMLElement>('a[aria-current="true"]');
       pill.style.opacity = link ? '1' : '0';
       pill.style.width = (link?.offsetWidth ?? 0) + 'px';
       pill.style.transform = 'translateX(' + (link?.offsetLeft ?? 0) + 'px)';
     };
+
     place();
     // Keep the active link in view when the bar is narrower than all the links.
     const current = links.querySelector<HTMLElement>('a[aria-current="true"]');
@@ -72,6 +74,7 @@ export function SectionNav<K extends string>({ items, active: spied, stuck, phot
       <button type="button" className="spt-mark" aria-label="Back to top" onClick={onTop}>
         {photoSrc ? <Image src={photoSrc} alt="" width={56} height={56} /> : <Icon name="user" />}
       </button>
+
       <ul className="spt-links" ref={linksRef}>
         <li ref={pillRef} className="spt-pill" aria-hidden="true" />
         {items.map((item) => (
@@ -90,8 +93,10 @@ export function SectionNav<K extends string>({ items, active: spied, stuck, phot
           </li>
         ))}
       </ul>
+
       <div className="spt-nav-end">
         <ThemeToggle />
+
         <button type="button" className="spt-btn spt-btn-dark spt-contact-btn" onClick={onContact} aria-label="Contact Me">
           <Icon name="chat" size={13} />
           <span className="spt-cm-label">Contact Me</span>

@@ -6,29 +6,26 @@
 // they share: the scroll container, the highlighted skill, the contact sheet
 // and the toast. Each piece is its own file beside this one, the drawings are
 // in ./graphics, and the styles for all of it are in portfolio.css.
-//
-// Adapted from sidebar-portfolio-template by Kedhareswer Naidu
-// (https://kedhar.pages.dev), MIT licensed.
 import * as React from 'react';
-import { useInView } from '@/hooks/use-in-view';
-import { useLater } from '@/hooks/use-later';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
-import { useScrollSpy } from '@/hooks/use-scroll-spy';
-import { useToast } from '@/hooks/use-toast';
 import { sameSkill } from '@/lib/skills';
+import { useLater } from '@/hooks/use-later';
 import type { Resume } from '@/types/resume';
-import { ContactDialog } from './contact-dialog';
-import { SectionNav, type NavItem } from './section-nav';
-import { About } from './sections/about';
-import { Contact } from './sections/contact';
-import { Education } from './sections/education';
-import { Experience } from './sections/experience';
-import { Hero } from './sections/hero';
-import { Projects } from './sections/projects';
-import { Skills } from './sections/skills';
-import { Sidebar } from './sidebar';
-import { Toast } from './toast';
-import './portfolio.css';
+import { useToast } from '@/hooks/use-toast';
+import '@/components/portfolio/portfolio.css';
+import { useInView } from '@/hooks/use-in-view';
+import { Toast } from '@/components/portfolio/toast';
+import { useScrollSpy } from '@/hooks/use-scroll-spy';
+import { Sidebar } from '@/components/portfolio/sidebar';
+import { Hero } from '@/components/portfolio/sections/hero';
+import { About } from '@/components/portfolio/sections/about';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { Skills } from '@/components/portfolio/sections/skills';
+import { Contact } from '@/components/portfolio/sections/contact';
+import { Projects } from '@/components/portfolio/sections/projects';
+import { ContactDialog } from '@/components/portfolio/contact-dialog';
+import { Education } from '@/components/portfolio/sections/education';
+import { Experience } from '@/components/portfolio/sections/experience';
+import { SectionNav, type NavItem } from '@/components/portfolio/section-nav';
 
 /** The sections the nav links to. Each key is also that section's element id. */
 type SectionKey = 'about' | 'experience' | 'projects' | 'education' | 'skills';
@@ -67,8 +64,8 @@ export default function Portfolio(resume: Resume) {
   const reduced = useReducedMotion();
   const later = useLater();
   const { toast, say } = useToast();
-  const [focusSkill, setFocusSkill] = React.useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
+  const [focusSkill, setFocusSkill] = React.useState<string | null>(null);
 
   // A section with nothing to show is left out of the page and of the nav.
   const shown: Record<SectionKey, boolean> = {
@@ -88,12 +85,14 @@ export default function Portfolio(resume: Resume) {
   const scrollTo = (top: number) => {
     scrollRef.current?.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
   };
+
   const goToSection = (id: Anchor) => {
     const top = scrollRef.current && sectionTop(scrollRef.current, id);
     if (top == null) return;
     scrollTo(top);
     showInAddress(id);
   };
+
   const goToTop = () => {
     scrollTo(0);
     showInAddress(null);
@@ -135,6 +134,7 @@ export default function Portfolio(resume: Resume) {
     openerRef.current = e.currentTarget;
     setDialogOpen(true);
   };
+
   const closeDialog = React.useCallback(() => {
     setDialogOpen(false);
     openerRef.current?.focus();
@@ -145,41 +145,42 @@ export default function Portfolio(resume: Resume) {
       <div className="spt-scroll" ref={scrollRef} aria-hidden={dialogOpen || undefined}>
         <div className="spt-grid">
           <Sidebar
+            email={email}
+            bio={resume.bio}
             name={resume.name}
             role={resume.role}
-            bio={resume.bio}
-            avatarSrc={resume.avatarSrc}
-            avatarRef={avatarRef}
-            signature={resume.signature}
-            details={resume.details}
-            socials={resume.socials}
-            email={email}
             cvUrl={resume.cvUrl}
+            avatarRef={avatarRef}
             onCopyEmail={copyEmail}
+            socials={resume.socials}
+            details={resume.details}
+            avatarSrc={resume.avatarSrc}
+            signature={resume.signature}
           />
 
           <div className="spt-main">
             <SectionNav
-              items={navItems}
-              active={active}
               stuck={stuck}
-              photoSrc={avatarInView ? undefined : resume.avatarSrc}
-              onNavigate={goToSection}
               onTop={goToTop}
+              active={active}
+              items={navItems}
               onContact={openDialog}
+              onNavigate={goToSection}
+              photoSrc={avatarInView ? undefined : resume.avatarSrc}
             />
 
             <main className="spt-col">
               <Hero
-                headline={resume.headline}
-                tagline={resume.tagline}
-                quips={resume.heroQuips}
                 companies={experience}
+                quips={resume.heroQuips}
+                tagline={resume.tagline}
+                headline={resume.headline}
                 onViewExperience={() => goToSection('experience')}
               />
               {shown.about && (
                 <About id="about" paragraphs={about} keySkills={keySkills} experience={experience} focusSkill={focusSkill} onPickSkill={pickSkill} />
               )}
+
               {shown.experience && (
                 <Experience
                   id="experience"
@@ -189,19 +190,20 @@ export default function Portfolio(resume: Resume) {
                   onClearSkill={() => setFocusSkill(null)}
                 />
               )}
+
               {shown.projects && <Projects id="projects" projects={projects} />}
               {shown.education && <Education id="education" education={education} />}
               {shown.skills && <Skills id="skills" skills={skills} />}
               <Contact
                 id="contact"
-                title={resume.contactTitle}
-                text={resume.contactText}
                 email={email}
-                name={resume.name}
                 city={resume.city}
-                timeZone={resume.timeZone}
-                onCopyEmail={copyEmail}
+                name={resume.name}
                 onContact={openDialog}
+                onCopyEmail={copyEmail}
+                text={resume.contactText}
+                timeZone={resume.timeZone}
+                title={resume.contactTitle}
               />
             </main>
           </div>

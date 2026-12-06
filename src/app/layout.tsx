@@ -1,6 +1,6 @@
-import type { Metadata, Viewport } from 'next';
+import '@/app/globals.css';
 import { siteUrl } from '@/data/site';
-import './globals.css';
+import type { Metadata, Viewport } from 'next';
 
 const title = 'Ravi Gaud | Full Stack Developer & Team Lead';
 // Search results cut a description off at about 160 characters.

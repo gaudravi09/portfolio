@@ -1,6 +1,6 @@
-import { countRolesUsing, sameSkill } from '@/lib/skills';
 import type { Company } from '@/types/resume';
-import { Section } from './section';
+import { countRolesUsing, sameSkill } from '@/lib/skills';
+import { Section } from '@/components/portfolio/sections/section';
 
 type AboutProps = {
   id: string;

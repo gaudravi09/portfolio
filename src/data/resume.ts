@@ -1,5 +1,5 @@
+import { signature } from '@/data/signature';
 import type { Resume } from '@/types/resume';
-import { signature } from './signature';
 
 // Everything the page says, in one place. Edit this file to update the site.
 export const resume: Resume = {

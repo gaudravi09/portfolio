@@ -1,9 +1,10 @@
+export type GlyphName = 'cap' | 'cube';
 export type DetailIconName = 'pin' | 'briefcase' | 'spark';
 export type SocialIconName = 'linkedin' | 'github' | 'stackoverflow' | 'mail';
-export type GlyphName = 'cap' | 'cube';
 
 export type Detail = { icon: DetailIconName; label: string };
 export type Social = { label: string; href: string; icon: SocialIconName };
+
 /**
  * A company, project or school mark: a coloured tile with a logo image, a drawn glyph, or its initial.
  * `src` is an image in /public, e.g. "/logos/acme.svg". It wins over `glyph` and `text`.
@@ -21,6 +22,7 @@ export type Role = {
   /** Match `keySkills` labels so the About chips can light this role up. */
   skills?: string[];
 };
+
 export type Company = { company: string; logo?: Logo; roles: Role[] };
 export type Project = {
   name: string;
@@ -32,6 +34,7 @@ export type Project = {
   tech?: string[];
   logo?: Logo;
 };
+
 export type School = {
   school: string;
   degree: string;
@@ -41,6 +44,7 @@ export type School = {
   notes?: string[];
   logo?: Logo;
 };
+
 export type SkillGroup = { name: string; items: string[] };
 
 /** Everything the portfolio page shows. The content itself is in src/data/resume.ts. */

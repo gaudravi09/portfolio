@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { Icon } from '@/components/icons';
 import type { School } from '@/types/resume';
-import { LogoTile } from '../graphics/logo-tile';
-import { DateRange } from './date-range';
-import { Section } from './section';
+import { Section } from '@/components/portfolio/sections/section';
+import { LogoTile } from '@/components/portfolio/graphics/logo-tile';
+import { DateRange } from '@/components/portfolio/sections/date-range';
 
 export function Education({ id, education }: { id: string; education: School[] }) {
   const foldId = React.useId();
@@ -19,14 +19,17 @@ export function Education({ id, education }: { id: string; education: School[] }
           return (
             <li key={i} className="spt-card">
               <LogoTile logo={school.logo} name={school.school} />
+
               <div>
                 <div className="spt-role-head">
                   <div>
                     <h3 className="spt-serif">{school.degree}</h3>
                     <p className="spt-meta">{school.school}</p>
                   </div>
+
                   <DateRange start={school.start} end={school.end} />
                 </div>
+
                 {school.summary && <p className="spt-p">{school.summary}</p>}
                 {school.notes && school.notes.length > 0 && (
                   <>
@@ -39,6 +42,7 @@ export function Education({ id, education }: { id: string; education: School[] }
                         </ul>
                       </div>
                     </div>
+
                     <button type="button" className="spt-more" aria-expanded={isOpen} aria-controls={fold} onClick={() => setOpen(isOpen ? null : i)}>
                       {isOpen ? 'Less' : 'Highlights'}
                       <Icon name="chevron-down" size={9} />

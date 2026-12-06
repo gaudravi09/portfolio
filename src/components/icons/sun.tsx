@@ -1,4 +1,4 @@
-import { IconBase, type IconProps } from './icon-base';
+import { IconBase, type IconProps } from '@/components/icons/icon-base';
 
 export function SunIcon(props: IconProps) {
   return (

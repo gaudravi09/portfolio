@@ -1,5 +1,5 @@
 import type { SkillGroup } from '@/types/resume';
-import { Section } from './section';
+import { Section } from '@/components/portfolio/sections/section';
 
 export function Skills({ id, skills }: { id: string; skills: SkillGroup[] }) {
   return (
@@ -8,6 +8,7 @@ export function Skills({ id, skills }: { id: string; skills: SkillGroup[] }) {
         {skills.map((group) => (
           <div key={group.name} className="spt-group">
             <dt>{group.name}</dt>
+
             <dd>
               <ul className="spt-pills">
                 {group.items.map((item) => (

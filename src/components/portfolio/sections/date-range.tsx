@@ -1,5 +1,5 @@
-import { useNow } from '@/hooks/use-now';
 import { spanLabel } from '@/lib/dates';
+import { useNow } from '@/hooks/use-now';
 
 /** "Oct 2023 – May 2025" with how long that was underneath. */
 export function DateRange({ start, end }: { start: string; end: string }) {

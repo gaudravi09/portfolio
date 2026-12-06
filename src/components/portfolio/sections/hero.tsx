@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { Icon } from '@/components/icons';
 import { useLater } from '@/hooks/use-later';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import type { Company } from '@/types/resume';
-import { HeroArt } from '../graphics/hero-art';
-import { LogoTile } from '../graphics/logo-tile';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { HeroArt } from '@/components/portfolio/graphics/hero-art';
+import { LogoTile } from '@/components/portfolio/graphics/logo-tile';
 
 type Quip = { id: number; text: string };
 
@@ -20,12 +20,12 @@ type HeroProps = {
 
 /** The top of the page: the drawing, the headline and the way into Experience. */
 export function Hero({ headline, tagline, quips: lines, companies, onViewExperience }: HeroProps) {
-  const artRef = React.useRef<HTMLDivElement | null>(null);
-  const boostRef = React.useRef(0);
-  const seq = React.useRef(0);
-  const reduced = useReducedMotion();
   const later = useLater();
+  const seq = React.useRef(0);
+  const boostRef = React.useRef(0);
+  const reduced = useReducedMotion();
   const [quips, setQuips] = React.useState<Quip[]>([]);
+  const artRef = React.useRef<HTMLDivElement | null>(null);
 
   // The marks on the button: each company, then the clients that have a logo.
   const marks = companies
@@ -71,6 +71,7 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
     el.style.setProperty('--spt-px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
     el.style.setProperty('--spt-py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
   };
+
   const onPointerLeave = () => {
     artRef.current?.style.setProperty('--spt-px', '0');
     artRef.current?.style.setProperty('--spt-py', '0');
@@ -80,11 +81,11 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
     <header className="spt-hero">
       <div
         ref={artRef}
-        className="spt-art-wrap"
-        role="button"
         tabIndex={0}
-        aria-label="Say hi to the illustration"
+        role="button"
         onClick={poke}
+        className="spt-art-wrap"
+        aria-label="Say hi to the illustration"
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -101,8 +102,11 @@ export function Hero({ headline, tagline, quips: lines, companies, onViewExperie
           </span>
         ))}
       </div>
+
       <h2 className="spt-h1 spt-serif">{headline}</h2>
+
       <p className="spt-tagline">{tagline}</p>
+
       {companies.length > 0 && (
         <button type="button" className="spt-cta" onClick={onViewExperience}>
           <span className="spt-stack">

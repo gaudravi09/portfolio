@@ -1,8 +1,8 @@
 import type * as React from 'react';
-import { Icon } from '@/components/icons';
-import { useNow } from '@/hooks/use-now';
 import { localTime } from '@/lib/dates';
-import { Section } from './section';
+import { useNow } from '@/hooks/use-now';
+import { Icon } from '@/components/icons';
+import { Section } from '@/components/portfolio/sections/section';
 
 type ContactProps = {
   id: string;
@@ -25,20 +25,24 @@ export function Contact({ id, title, text, email, name, city, timeZone, onCopyEm
   return (
     <Section id={id} title={title} className="spt-contact">
       <p className="spt-p">{text}</p>
+
       <div className="spt-mailrow">
         <button type="button" className="spt-email" onClick={onCopyEmail}>
           <Icon name="mail" size={15} />
           {email}
           <span className="spt-copy">Copy</span>
         </button>
+
         <button type="button" className="spt-btn spt-btn-dark" onClick={onContact}>
           Contact Me
         </button>
       </div>
+
       <footer className="spt-foot">
         <span>
           © {now ? now.getFullYear() : ''} {name}
         </span>
+
         {clock && (
           <span>
             {city ? city + ' · ' : ''}

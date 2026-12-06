@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useRevealed } from '@/hooks/use-revealed';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 type SectionProps = {
   /** Also the anchor the nav scrolls to. */
@@ -12,8 +12,8 @@ type SectionProps = {
 
 /** A titled block of the reading column. It fades up the first time it scrolls into view. */
 export function Section({ id, title, className, children }: SectionProps) {
-  const ref = React.useRef<HTMLDivElement | null>(null);
   const reduced = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement | null>(null);
   const revealed = useRevealed(ref, reduced === false);
 
   return (

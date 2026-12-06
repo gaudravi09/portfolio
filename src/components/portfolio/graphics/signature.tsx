@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import type { SignatureArt } from '@/types/resume';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 
 /** How wide the signature is drawn, in pixels. */
 const WIDTH = 190;
@@ -32,14 +32,14 @@ export function Signature({ name, art }: { name: string; art: SignatureArt }) {
       {/* a new key restarts the drawing animation */}
       <svg
         key={run}
-        viewBox={'0 0 ' + art.width + ' ' + art.height}
-        width={WIDTH}
-        height={Math.round((WIDTH * art.height) / art.width)}
         fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        width={WIDTH}
         aria-hidden="true"
+        strokeLinecap="round"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        viewBox={'0 0 ' + art.width + ' ' + art.height}
+        height={Math.round((WIDTH * art.height) / art.width)}
       >
         {art.strokes.map((s, i) => (
           <path

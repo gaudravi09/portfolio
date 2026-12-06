@@ -1,15 +1,12 @@
-/* The portfolio component paints and scrolls its own page. This only clears
-   the browser defaults around it and matches its paper colour in both themes. */
 html {
-  background: #faf6f0;
   color-scheme: light;
-  /* no blue flash over buttons and links when they are tapped on a phone */
+  background: #faf6f0;
   -webkit-tap-highlight-color: transparent;
 }
 
 html.dark {
-  background: #15110e;
   color-scheme: dark;
+  background: #15110e;
 }
 
 body {
@@ -18,14 +15,14 @@ body {
 
 /* The 404 page, in the same paper, ink and type as the portfolio. */
 .not-found {
-  min-height: 100svh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
   gap: 12px;
   padding: 24px;
-  text-align: center;
+  display: grid;
   color: #1f1512;
+  text-align: center;
+  min-height: 100svh;
+  place-content: center;
+  justify-items: center;
   font:
     14px/1.55 ui-sans-serif,
     system-ui,

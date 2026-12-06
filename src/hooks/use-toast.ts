@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useLater } from './use-later';
+import { useLater } from '@/hooks/use-later';
 
 export type ToastMessage = { id: number; text: string };
 

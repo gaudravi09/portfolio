@@ -1,5 +1,5 @@
-import { resume } from '@/data/resume';
 import { siteUrl } from '@/data/site';
+import { resume } from '@/data/resume';
 import { llmsText } from '@/lib/llms-text';
 
 // Needed for the static export: this is written to a file at build time.
